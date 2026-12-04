@@ -34,18 +34,27 @@ namespace OneSignalApi.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="JourneyEarlyExitRulesOnSegment" /> class.
         /// </summary>
-        /// <param name="includedSegmentIds">Exit when the user enters any of these segments..</param>
-        public JourneyEarlyExitRulesOnSegment(List<string> includedSegmentIds = default(List<string>))
+        /// <param name="includedSegmentIds">The user exits the Journey when they belong to any included segment and no excluded segments..</param>
+        /// <param name="excludedSegmentIds">If the user belongs to any excluded segment, this rule does not trigger an exit. The response omits this field when the list is empty..</param>
+        public JourneyEarlyExitRulesOnSegment(List<string> includedSegmentIds = default(List<string>), List<string> excludedSegmentIds = default(List<string>))
         {
             this.IncludedSegmentIds = includedSegmentIds;
+            this.ExcludedSegmentIds = excludedSegmentIds;
         }
 
         /// <summary>
-        /// Exit when the user enters any of these segments.
+        /// The user exits the Journey when they belong to any included segment and no excluded segments.
         /// </summary>
-        /// <value>Exit when the user enters any of these segments.</value>
+        /// <value>The user exits the Journey when they belong to any included segment and no excluded segments.</value>
         [DataMember(Name = "included_segment_ids", EmitDefaultValue = false)]
         public List<string> IncludedSegmentIds { get; set; }
+
+        /// <summary>
+        /// If the user belongs to any excluded segment, this rule does not trigger an exit. The response omits this field when the list is empty.
+        /// </summary>
+        /// <value>If the user belongs to any excluded segment, this rule does not trigger an exit. The response omits this field when the list is empty.</value>
+        [DataMember(Name = "excluded_segment_ids", EmitDefaultValue = false)]
+        public List<string> ExcludedSegmentIds { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -56,6 +65,7 @@ namespace OneSignalApi.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class JourneyEarlyExitRulesOnSegment {\n");
             sb.Append("  IncludedSegmentIds: ").Append(IncludedSegmentIds).Append("\n");
+            sb.Append("  ExcludedSegmentIds: ").Append(ExcludedSegmentIds).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -96,6 +106,12 @@ namespace OneSignalApi.Model
                     this.IncludedSegmentIds != null &&
                     input.IncludedSegmentIds != null &&
                     this.IncludedSegmentIds.SequenceEqual(input.IncludedSegmentIds)
+                ) && 
+                (
+                    this.ExcludedSegmentIds == input.ExcludedSegmentIds ||
+                    this.ExcludedSegmentIds != null &&
+                    input.ExcludedSegmentIds != null &&
+                    this.ExcludedSegmentIds.SequenceEqual(input.ExcludedSegmentIds)
                 );
         }
 
@@ -111,6 +127,10 @@ namespace OneSignalApi.Model
                 if (this.IncludedSegmentIds != null)
                 {
                     hashCode = (hashCode * 59) + this.IncludedSegmentIds.GetHashCode();
+                }
+                if (this.ExcludedSegmentIds != null)
+                {
+                    hashCode = (hashCode * 59) + this.ExcludedSegmentIds.GetHashCode();
                 }
                 return hashCode;
             }
