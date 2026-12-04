@@ -39,7 +39,7 @@ namespace OneSignalApi.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CustomEvent" /> class.
         /// </summary>
-        /// <param name="name">The identifier or name of the event. Maximum 128 characters. (required).</param>
+        /// <param name="name">The identifier or name of the event. Maximum 512 bytes. Names are measured in bytes, so a name made of multi-byte characters reaches the limit sooner than its character count suggests. (required).</param>
         /// <param name="externalId">The external ID of the user targeted for the event. Either the user&#39;s External ID or OneSignal ID is required..</param>
         /// <param name="onesignalId">The OneSignal ID of the user targeted for the event. Either the user&#39;s External ID or OneSignal ID is required..</param>
         /// <param name="timestamp">Time the event occurred as an ISO8601 formatted string. Defaults to now if not included or past date provided..</param>
@@ -59,9 +59,9 @@ namespace OneSignalApi.Model
         }
 
         /// <summary>
-        /// The identifier or name of the event. Maximum 128 characters.
+        /// The identifier or name of the event. Maximum 512 bytes. Names are measured in bytes, so a name made of multi-byte characters reaches the limit sooner than its character count suggests.
         /// </summary>
-        /// <value>The identifier or name of the event. Maximum 128 characters.</value>
+        /// <value>The identifier or name of the event. Maximum 512 bytes. Names are measured in bytes, so a name made of multi-byte characters reaches the limit sooner than its character count suggests.</value>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = false)]
         public string Name { get; set; }
 

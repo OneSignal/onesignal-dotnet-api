@@ -39,7 +39,7 @@ namespace OneSignalApi.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CustomEventsRequest" /> class.
         /// </summary>
-        /// <param name="events">events (required).</param>
+        /// <param name="events">Array of event objects to be recorded. Maximum size of each event&#39;s properties is under 2 KB. Maximum size of request is 1 MB. (required).</param>
         public CustomEventsRequest(List<CustomEvent> events = default(List<CustomEvent>))
         {
             // to ensure "events" is required (not null)
@@ -51,8 +51,9 @@ namespace OneSignalApi.Model
         }
 
         /// <summary>
-        /// Gets or Sets Events
+        /// Array of event objects to be recorded. Maximum size of each event&#39;s properties is under 2 KB. Maximum size of request is 1 MB.
         /// </summary>
+        /// <value>Array of event objects to be recorded. Maximum size of each event&#39;s properties is under 2 KB. Maximum size of request is 1 MB.</value>
         [DataMember(Name = "events", IsRequired = true, EmitDefaultValue = false)]
         public List<CustomEvent> Events { get; set; }
 
