@@ -34,20 +34,24 @@ namespace OneSignalApi.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ExportSubscriptionsRequestBody" /> class.
         /// </summary>
-        /// <param name="extraFields">Additional fields that you wish to include. Currently supports location, country, rooted, notification_types, ip, external_user_id, web_auth, and web_p256..</param>
+        /// <param name="extraFields">Additional columns to include in the CSV, added after the default columns. If omitted, the export contains only the default columns. Supported values: external_user_id, onesignal_id, location, country, rooted, ip, web_auth, web_p256, unsubscribed_at, notification_types, timezone_id, external_id, phone_number, test_subscription_name, as_id..</param>
         /// <param name="lastActiveSince">Export all devices with a last_active timestamp greater than this time.  Unixtime in seconds..</param>
-        /// <param name="segmentName">Export all devices belonging to the segment..</param>
-        public ExportSubscriptionsRequestBody(List<string> extraFields = default(List<string>), string lastActiveSince = default(string), string segmentName = default(string))
+        /// <param name="segmentName">The name of a segment to filter the export. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_id..</param>
+        /// <param name="segmentId">The ID of a segment to filter the export, as a UUID. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_name. Omit both fields to export all subscriptions in the app..</param>
+        /// <param name="includeUnsubscribed">Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided..</param>
+        public ExportSubscriptionsRequestBody(List<string> extraFields = default(List<string>), string lastActiveSince = default(string), string segmentName = default(string), string segmentId = default(string), bool? includeUnsubscribed = default(bool?))
         {
             this.ExtraFields = extraFields;
             this.LastActiveSince = lastActiveSince;
             this.SegmentName = segmentName;
+            this.SegmentId = segmentId;
+            this.IncludeUnsubscribed = includeUnsubscribed;
         }
 
         /// <summary>
-        /// Additional fields that you wish to include. Currently supports location, country, rooted, notification_types, ip, external_user_id, web_auth, and web_p256.
+        /// Additional columns to include in the CSV, added after the default columns. If omitted, the export contains only the default columns. Supported values: external_user_id, onesignal_id, location, country, rooted, ip, web_auth, web_p256, unsubscribed_at, notification_types, timezone_id, external_id, phone_number, test_subscription_name, as_id.
         /// </summary>
-        /// <value>Additional fields that you wish to include. Currently supports location, country, rooted, notification_types, ip, external_user_id, web_auth, and web_p256.</value>
+        /// <value>Additional columns to include in the CSV, added after the default columns. If omitted, the export contains only the default columns. Supported values: external_user_id, onesignal_id, location, country, rooted, ip, web_auth, web_p256, unsubscribed_at, notification_types, timezone_id, external_id, phone_number, test_subscription_name, as_id.</value>
         [DataMember(Name = "extra_fields", EmitDefaultValue = false)]
         public List<string> ExtraFields { get; set; }
 
@@ -59,11 +63,25 @@ namespace OneSignalApi.Model
         public string LastActiveSince { get; set; }
 
         /// <summary>
-        /// Export all devices belonging to the segment.
+        /// The name of a segment to filter the export. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_id.
         /// </summary>
-        /// <value>Export all devices belonging to the segment.</value>
+        /// <value>The name of a segment to filter the export. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_id.</value>
         [DataMember(Name = "segment_name", EmitDefaultValue = false)]
         public string SegmentName { get; set; }
+
+        /// <summary>
+        /// The ID of a segment to filter the export, as a UUID. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_name. Omit both fields to export all subscriptions in the app.
+        /// </summary>
+        /// <value>The ID of a segment to filter the export, as a UUID. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_name. Omit both fields to export all subscriptions in the app.</value>
+        [DataMember(Name = "segment_id", EmitDefaultValue = false)]
+        public string SegmentId { get; set; }
+
+        /// <summary>
+        /// Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided.
+        /// </summary>
+        /// <value>Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided.</value>
+        [DataMember(Name = "include_unsubscribed", EmitDefaultValue = true)]
+        public bool? IncludeUnsubscribed { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -76,6 +94,8 @@ namespace OneSignalApi.Model
             sb.Append("  ExtraFields: ").Append(ExtraFields).Append("\n");
             sb.Append("  LastActiveSince: ").Append(LastActiveSince).Append("\n");
             sb.Append("  SegmentName: ").Append(SegmentName).Append("\n");
+            sb.Append("  SegmentId: ").Append(SegmentId).Append("\n");
+            sb.Append("  IncludeUnsubscribed: ").Append(IncludeUnsubscribed).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -126,6 +146,16 @@ namespace OneSignalApi.Model
                     this.SegmentName == input.SegmentName ||
                     (this.SegmentName != null &&
                     this.SegmentName.Equals(input.SegmentName))
+                ) && 
+                (
+                    this.SegmentId == input.SegmentId ||
+                    (this.SegmentId != null &&
+                    this.SegmentId.Equals(input.SegmentId))
+                ) && 
+                (
+                    this.IncludeUnsubscribed == input.IncludeUnsubscribed ||
+                    (this.IncludeUnsubscribed != null &&
+                    this.IncludeUnsubscribed.Equals(input.IncludeUnsubscribed))
                 );
         }
 
@@ -149,6 +179,14 @@ namespace OneSignalApi.Model
                 if (this.SegmentName != null)
                 {
                     hashCode = (hashCode * 59) + this.SegmentName.GetHashCode();
+                }
+                if (this.SegmentId != null)
+                {
+                    hashCode = (hashCode * 59) + this.SegmentId.GetHashCode();
+                }
+                if (this.IncludeUnsubscribed != null)
+                {
+                    hashCode = (hashCode * 59) + this.IncludeUnsubscribed.GetHashCode();
                 }
                 return hashCode;
             }
