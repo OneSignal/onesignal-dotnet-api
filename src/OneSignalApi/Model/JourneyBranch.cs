@@ -175,6 +175,18 @@ namespace OneSignalApi.Model
         /// <returns>Validation Result</returns>
         public IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> Validate(ValidationContext validationContext)
         {
+            // Weight (decimal) maximum
+            if (this.Weight > (decimal)100)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Weight, must be a value less than or equal to 100.", new [] { "Weight" });
+            }
+
+            // Weight (decimal) minimum
+            if (this.Weight < (decimal)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Weight, must be a value greater than or equal to 0.", new [] { "Weight" });
+            }
+
             yield break;
         }
     }

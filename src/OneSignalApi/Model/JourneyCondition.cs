@@ -66,9 +66,9 @@ namespace OneSignalApi.Model
         [DataMember(Name = "kind", IsRequired = true, EmitDefaultValue = false)]
         public KindEnum Kind { get; set; }
         /// <summary>
-        /// on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node&#39;s channel.
+        /// on_notification_action conditions: the notification action to branch on. The sending node&#39;s channel must support it. New or changed conditions can&#39;t use not_received, not_clicked, or not_opened. Older Journeys may still store and return them.
         /// </summary>
-        /// <value>on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node&#39;s channel.</value>
+        /// <value>on_notification_action conditions: the notification action to branch on. The sending node&#39;s channel must support it. New or changed conditions can&#39;t use not_received, not_clicked, or not_opened. Older Journeys may still store and return them.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum ActionEnum
         {
@@ -88,15 +88,75 @@ namespace OneSignalApi.Model
             /// Enum Opened for value: opened
             /// </summary>
             [EnumMember(Value = "opened")]
-            Opened = 3
+            Opened = 3,
+
+            /// <summary>
+            /// Enum Sent for value: sent
+            /// </summary>
+            [EnumMember(Value = "sent")]
+            Sent = 4,
+
+            /// <summary>
+            /// Enum Failed for value: failed
+            /// </summary>
+            [EnumMember(Value = "failed")]
+            Failed = 5,
+
+            /// <summary>
+            /// Enum Unsubscribed for value: unsubscribed
+            /// </summary>
+            [EnumMember(Value = "unsubscribed")]
+            Unsubscribed = 6,
+
+            /// <summary>
+            /// Enum ReportedAsSpam for value: reported_as_spam
+            /// </summary>
+            [EnumMember(Value = "reported_as_spam")]
+            ReportedAsSpam = 7,
+
+            /// <summary>
+            /// Enum HardBounced for value: hard_bounced
+            /// </summary>
+            [EnumMember(Value = "hard_bounced")]
+            HardBounced = 8,
+
+            /// <summary>
+            /// Enum Suppressed for value: suppressed
+            /// </summary>
+            [EnumMember(Value = "suppressed")]
+            Suppressed = 9,
+
+            /// <summary>
+            /// Enum Replied for value: replied
+            /// </summary>
+            [EnumMember(Value = "replied")]
+            Replied = 10,
+
+            /// <summary>
+            /// Enum NotReceived for value: not_received
+            /// </summary>
+            [EnumMember(Value = "not_received")]
+            NotReceived = 11,
+
+            /// <summary>
+            /// Enum NotClicked for value: not_clicked
+            /// </summary>
+            [EnumMember(Value = "not_clicked")]
+            NotClicked = 12,
+
+            /// <summary>
+            /// Enum NotOpened for value: not_opened
+            /// </summary>
+            [EnumMember(Value = "not_opened")]
+            NotOpened = 13
 
         }
 
 
         /// <summary>
-        /// on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node&#39;s channel.
+        /// on_notification_action conditions: the notification action to branch on. The sending node&#39;s channel must support it. New or changed conditions can&#39;t use not_received, not_clicked, or not_opened. Older Journeys may still store and return them.
         /// </summary>
-        /// <value>on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node&#39;s channel.</value>
+        /// <value>on_notification_action conditions: the notification action to branch on. The sending node&#39;s channel must support it. New or changed conditions can&#39;t use not_received, not_clicked, or not_opened. Older Journeys may still store and return them.</value>
         [DataMember(Name = "action", EmitDefaultValue = false)]
         public ActionEnum? Action { get; set; }
         /// <summary>
@@ -110,12 +170,12 @@ namespace OneSignalApi.Model
         /// <param name="kind">Condition kind. Selects which other fields apply. (required).</param>
         /// <param name="includedSegmentIds">segment_membership conditions: Segment UUIDs the user must belong to..</param>
         /// <param name="excludedSegmentIds">segment_membership conditions: Segment UUIDs the user must not belong to..</param>
-        /// <param name="action">on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node&#39;s channel..</param>
+        /// <param name="action">on_notification_action conditions: the notification action to branch on. The sending node&#39;s channel must support it. New or changed conditions can&#39;t use not_received, not_clicked, or not_opened. Older Journeys may still store and return them..</param>
         /// <param name="sendingNodeId">on_notification_action conditions: id of the sending node this action refers to. Returned on reads; accepted on write..</param>
         /// <param name="clientNodeId">on_notification_action conditions: write-only alternative to sending_node_id. References the sending node by its client_node_id..</param>
         /// <param name="name">event_trigger conditions: event name, up to 255 characters..</param>
         /// <param name="attributes">Event attribute matchers, as a list of condition groups. Send a single group whose conditions are AND&#39;d together. More than one group is rejected..</param>
-        /// <param name="entryEventMatchAttributes">event_trigger conditions: match incoming event properties against the journey&#39;s entry event. Only valid on event-triggered journeys..</param>
+        /// <param name="entryEventMatchAttributes">event_trigger conditions: match incoming event properties against the journey&#39;s entry event. Only valid on event-triggered journeys. Each item must have entry_event_key and incoming_event_key, and both values must be non-empty strings..</param>
         public JourneyCondition(KindEnum kind = default(KindEnum), List<string> includedSegmentIds = default(List<string>), List<string> excludedSegmentIds = default(List<string>), ActionEnum? action = default(ActionEnum?), string sendingNodeId = default(string), string clientNodeId = default(string), string name = default(string), List<List<JourneyEventAttribute>> attributes = default(List<List<JourneyEventAttribute>>), List<Object> entryEventMatchAttributes = default(List<Object>))
         {
             this.Kind = kind;
@@ -172,9 +232,9 @@ namespace OneSignalApi.Model
         public List<List<JourneyEventAttribute>> Attributes { get; set; }
 
         /// <summary>
-        /// event_trigger conditions: match incoming event properties against the journey&#39;s entry event. Only valid on event-triggered journeys.
+        /// event_trigger conditions: match incoming event properties against the journey&#39;s entry event. Only valid on event-triggered journeys. Each item must have entry_event_key and incoming_event_key, and both values must be non-empty strings.
         /// </summary>
-        /// <value>event_trigger conditions: match incoming event properties against the journey&#39;s entry event. Only valid on event-triggered journeys.</value>
+        /// <value>event_trigger conditions: match incoming event properties against the journey&#39;s entry event. Only valid on event-triggered journeys. Each item must have entry_event_key and incoming_event_key, and both values must be non-empty strings.</value>
         [DataMember(Name = "entry_event_match_attributes", EmitDefaultValue = true)]
         public List<Object> EntryEventMatchAttributes { get; set; }
 

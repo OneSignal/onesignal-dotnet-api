@@ -32,9 +32,9 @@ namespace OneSignalApi.Model
     public partial class JourneyEventAttribute : IEquatable<JourneyEventAttribute>, IValidatableObject
     {
         /// <summary>
-        /// Comparison operator.
+        /// Comparison operator. New or changed conditions can&#39;t use before or after. Older Journeys may still store and return them.
         /// </summary>
-        /// <value>Comparison operator.</value>
+        /// <value>Comparison operator. New or changed conditions can&#39;t use before or after. Older Journeys may still store and return them.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum OperatorEnum
         {
@@ -114,9 +114,9 @@ namespace OneSignalApi.Model
 
 
         /// <summary>
-        /// Comparison operator.
+        /// Comparison operator. New or changed conditions can&#39;t use before or after. Older Journeys may still store and return them.
         /// </summary>
-        /// <value>Comparison operator.</value>
+        /// <value>Comparison operator. New or changed conditions can&#39;t use before or after. Older Journeys may still store and return them.</value>
         [DataMember(Name = "operator", IsRequired = true, EmitDefaultValue = false)]
         public OperatorEnum Operator { get; set; }
         /// <summary>
@@ -128,7 +128,7 @@ namespace OneSignalApi.Model
         /// Initializes a new instance of the <see cref="JourneyEventAttribute" /> class.
         /// </summary>
         /// <param name="key">Event attribute key. (required).</param>
-        /// <param name="_operator">Comparison operator. (required).</param>
+        /// <param name="_operator">Comparison operator. New or changed conditions can&#39;t use before or after. Older Journeys may still store and return them. (required).</param>
         /// <param name="value">Value to compare against. Not required for exists and not_exists..</param>
         public JourneyEventAttribute(string key = default(string), OperatorEnum _operator = default(OperatorEnum), string value = default(string))
         {
