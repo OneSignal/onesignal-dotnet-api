@@ -533,6 +533,12 @@ namespace OneSignalApi.Model
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DurationSeconds, must be a value greater than or equal to 60.", new [] { "DurationSeconds" });
             }
 
+            // UserTtlSeconds (int?) maximum
+            if (this.UserTtlSeconds > (int?)2147483647)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for UserTtlSeconds, must be a value less than or equal to 2147483647.", new [] { "UserTtlSeconds" });
+            }
+
             // UserTtlSeconds (int?) minimum
             if (this.UserTtlSeconds < (int?)1)
             {
