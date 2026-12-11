@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**CreateApiKey**](DefaultApi.md#createapikey) | **POST** /apps/{app_id}/auth/tokens | Create API key
 [**CreateApp**](DefaultApi.md#createapp) | **POST** /apps | Create an app
 [**CreateCustomEvents**](DefaultApi.md#createcustomevents) | **POST** /apps/{app_id}/custom_events | Create custom events
+[**CreateInAppMessage**](DefaultApi.md#createinappmessage) | **POST** /apps/{app_id}/in_app_messages | Create in-app message
 [**CreateJourney**](DefaultApi.md#createjourney) | **POST** /apps/{app_id}/journeys | Create journey
 [**CreateNotification**](DefaultApi.md#createnotification) | **POST** /notifications | Create notification
 [**CreateSegment**](DefaultApi.md#createsegment) | **POST** /apps/{app_id}/segments | Create Segment
@@ -19,6 +20,7 @@ Method | HTTP request | Description
 [**CreateUser**](DefaultApi.md#createuser) | **POST** /apps/{app_id}/users | 
 [**DeleteAlias**](DefaultApi.md#deletealias) | **DELETE** /apps/{app_id}/users/by/{alias_label}/{alias_id}/identity/{alias_label_to_delete} | 
 [**DeleteApiKey**](DefaultApi.md#deleteapikey) | **DELETE** /apps/{app_id}/auth/tokens/{token_id} | Delete API key
+[**DeleteInAppMessage**](DefaultApi.md#deleteinappmessage) | **DELETE** /apps/{app_id}/in_app_messages/{in_app_message_id} | Delete in-app message
 [**DeleteJourney**](DefaultApi.md#deletejourney) | **DELETE** /apps/{app_id}/journeys/{journey_id} | Delete journey
 [**DeleteSegment**](DefaultApi.md#deletesegment) | **DELETE** /apps/{app_id}/segments/{segment_id} | Delete Segment
 [**DeleteSubscription**](DefaultApi.md#deletesubscription) | **DELETE** /apps/{app_id}/subscriptions/{subscription_id} | 
@@ -44,12 +46,14 @@ Method | HTTP request | Description
 [**GetSegments**](DefaultApi.md#getsegments) | **GET** /apps/{app_id}/segments | Get Segments
 [**GetUser**](DefaultApi.md#getuser) | **GET** /apps/{app_id}/users/by/{alias_label}/{alias_id} | 
 [**ListAuditLogs**](DefaultApi.md#listauditlogs) | **GET** /organizations/{organization_id}/audit_logs | List audit logs
+[**PauseOrResumeInAppMessage**](DefaultApi.md#pauseorresumeinappmessage) | **PUT** /apps/{app_id}/in_app_messages/{in_app_message_id}/set_enabled | Pause or resume in-app message
 [**RotateApiKey**](DefaultApi.md#rotateapikey) | **POST** /apps/{app_id}/auth/tokens/{token_id}/rotate | Rotate API key
 [**StartLiveActivity**](DefaultApi.md#startliveactivity) | **POST** /apps/{app_id}/activities/activity/{activity_type} | Start Live Activity
 [**TransferSubscription**](DefaultApi.md#transfersubscription) | **PATCH** /apps/{app_id}/subscriptions/{subscription_id}/owner | 
 [**UnsubscribeEmailWithToken**](DefaultApi.md#unsubscribeemailwithtoken) | **POST** /apps/{app_id}/notifications/{notification_id}/unsubscribe | Unsubscribe with token
 [**UpdateApiKey**](DefaultApi.md#updateapikey) | **PATCH** /apps/{app_id}/auth/tokens/{token_id} | Update API key
 [**UpdateApp**](DefaultApi.md#updateapp) | **PUT** /apps/{app_id} | Update an app
+[**UpdateInAppMessage**](DefaultApi.md#updateinappmessage) | **PUT** /apps/{app_id}/in_app_messages/{in_app_message_id} | Update in-app message
 [**UpdateJourney**](DefaultApi.md#updatejourney) | **PATCH** /apps/{app_id}/journeys/{journey_id} | Update journey
 [**UpdateJourneyNode**](DefaultApi.md#updatejourneynode) | **PATCH** /apps/{app_id}/journeys/{journey_id}/nodes/{node_id} | Update journey node
 [**UpdateLiveActivity**](DefaultApi.md#updateliveactivity) | **POST** /apps/{app_id}/live_activities/{activity_id}/notifications | Update a Live Activity via Push
@@ -59,6 +63,9 @@ Method | HTTP request | Description
 [**UpdateTemplate**](DefaultApi.md#updatetemplate) | **PATCH** /templates/{template_id} | Update template
 [**UpdateUser**](DefaultApi.md#updateuser) | **PATCH** /apps/{app_id}/users/by/{alias_label}/{alias_id} | 
 [**ViewApiKeys**](DefaultApi.md#viewapikeys) | **GET** /apps/{app_id}/auth/tokens | View API keys
+[**ViewInAppMessage**](DefaultApi.md#viewinappmessage) | **GET** /apps/{app_id}/in_app_messages/{in_app_message_id} | View in-app message
+[**ViewInAppMessageStats**](DefaultApi.md#viewinappmessagestats) | **GET** /apps/{app_id}/in_app_messages/{in_app_message_id}/stats | View in-app message stats
+[**ViewInAppMessages**](DefaultApi.md#viewinappmessages) | **GET** /apps/{app_id}/in_app_messages | View in-app messages
 [**ViewJourney**](DefaultApi.md#viewjourney) | **GET** /apps/{app_id}/journeys/{journey_id} | View journey
 [**ViewJourneyStats**](DefaultApi.md#viewjourneystats) | **GET** /apps/{app_id}/journeys/{journey_id}/stats | View journey stats
 [**ViewJourneys**](DefaultApi.md#viewjourneys) | **GET** /apps/{app_id}/journeys | View journeys
@@ -697,6 +704,91 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-dotnet-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-dotnet-api)
 
+<a name="createinappmessage"></a>
+# **CreateInAppMessage**
+> InAppMessageIdResponse CreateInAppMessage (string appId, CreateInAppMessageRequest createInAppMessageRequest)
+
+Create in-app message
+
+Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the `id` of the new in-app message. The in-app message is shown full screen with no margin.
+
+### Example
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using OneSignalApi.Api;
+using OneSignalApi.Client;
+using OneSignalApi.Model;
+
+namespace Example
+{
+    public class CreateInAppMessageExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.onesignal.com";
+            // Configure Bearer token for authorization: rest_api_key
+            config.AccessToken = "YOUR_REST_API_KEY";
+
+            var apiInstance = new DefaultApi(config);
+            var appId = "YOUR_APP_ID";  // string | Your OneSignal App ID in UUID v4 format.
+            var createInAppMessageRequest = new CreateInAppMessageRequest(isDraft: false, inAppMessage: new CreateInAppMessageInput(name: "YOUR_IN_APP_MESSAGE_NAME", displayDuration: 1, html: "YOUR_HTML")); // CreateInAppMessageRequest | 
+
+            try
+            {
+                // Create in-app message
+                InAppMessageIdResponse result = apiInstance.CreateInAppMessage(appId, createInAppMessageRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling DefaultApi.CreateInAppMessage: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                // e.ErrorMessages flattens any error-envelope shape to an IReadOnlyList<string>;
+                // the raw body remains on e.ErrorContent.
+                Debug.Print("Error Messages: " + string.Join(", ", e.ErrorMessages));
+                Debug.Print("Response Body: " + e.ErrorContent);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **string**| Your OneSignal App ID in UUID v4 format. | 
+ **createInAppMessageRequest** | [**CreateInAppMessageRequest**](CreateInAppMessageRequest.md)|  | 
+
+### Return type
+
+[**InAppMessageIdResponse**](InAppMessageIdResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-dotnet-api#configuration)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **403** | Forbidden |  -  |
+| **429** | Rate Limit Exceeded |  -  |
+| **0** | Unexpected error |  -  |
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-dotnet-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-dotnet-api)
+
 <a name="createjourney"></a>
 # **CreateJourney**
 > Journey CreateJourney (string appId, CreateJourneyRequest createJourneyRequest)
@@ -777,6 +869,7 @@ Name | Type | Description  | Notes
 | **201** | Created |  -  |
 | **400** | Bad Request |  -  |
 | **403** | Forbidden |  -  |
+| **422** | Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. |  -  |
 | **429** | Rate Limit Exceeded |  -  |
 | **0** | Unexpected error |  -  |
 
@@ -1481,6 +1574,91 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-dotnet-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-dotnet-api)
 
+<a name="deleteinappmessage"></a>
+# **DeleteInAppMessage**
+> InAppMessageDeleteResponse DeleteInAppMessage (string appId, string inAppMessageId)
+
+Delete in-app message
+
+Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+
+### Example
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using OneSignalApi.Api;
+using OneSignalApi.Client;
+using OneSignalApi.Model;
+
+namespace Example
+{
+    public class DeleteInAppMessageExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.onesignal.com";
+            // Configure Bearer token for authorization: rest_api_key
+            config.AccessToken = "YOUR_REST_API_KEY";
+
+            var apiInstance = new DefaultApi(config);
+            var appId = "YOUR_APP_ID";  // string | Your OneSignal App ID in UUID v4 format.
+            var inAppMessageId = "YOUR_IN_APP_MESSAGE_ID";  // string | UUID of the in-app message to delete.
+
+            try
+            {
+                // Delete in-app message
+                InAppMessageDeleteResponse result = apiInstance.DeleteInAppMessage(appId, inAppMessageId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling DefaultApi.DeleteInAppMessage: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                // e.ErrorMessages flattens any error-envelope shape to an IReadOnlyList<string>;
+                // the raw body remains on e.ErrorContent.
+                Debug.Print("Error Messages: " + string.Join(", ", e.ErrorMessages));
+                Debug.Print("Response Body: " + e.ErrorContent);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **string**| Your OneSignal App ID in UUID v4 format. | 
+ **inAppMessageId** | **string**| UUID of the in-app message to delete. | 
+
+### Return type
+
+[**InAppMessageDeleteResponse**](InAppMessageDeleteResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-dotnet-api#configuration)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **404** | Not Found |  -  |
+| **429** | Rate Limit Exceeded |  -  |
+| **0** | Unexpected error |  -  |
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-dotnet-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-dotnet-api)
+
 <a name="deletejourney"></a>
 # **DeleteJourney**
 > GenericSuccessBoolResponse DeleteJourney (string appId, string journeyId)
@@ -1987,6 +2165,7 @@ Name | Type | Description  | Notes
 | **400** | Bad Request |  -  |
 | **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
+| **422** | Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. |  -  |
 | **429** | Rate Limit Exceeded |  -  |
 | **0** | Unexpected error |  -  |
 
@@ -3634,6 +3813,94 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-dotnet-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-dotnet-api)
 
+<a name="pauseorresumeinappmessage"></a>
+# **PauseOrResumeInAppMessage**
+> InAppMessageStatusResponse PauseOrResumeInAppMessage (string appId, string inAppMessageId, SetInAppMessageEnabledRequest setInAppMessageEnabledRequest)
+
+Pause or resume in-app message
+
+Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+
+### Example
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using OneSignalApi.Api;
+using OneSignalApi.Client;
+using OneSignalApi.Model;
+
+namespace Example
+{
+    public class PauseOrResumeInAppMessageExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.onesignal.com";
+            // Configure Bearer token for authorization: rest_api_key
+            config.AccessToken = "YOUR_REST_API_KEY";
+
+            var apiInstance = new DefaultApi(config);
+            var appId = "YOUR_APP_ID";  // string | Your OneSignal App ID in UUID v4 format.
+            var inAppMessageId = "YOUR_IN_APP_MESSAGE_ID";  // string | UUID of the in-app message to pause or resume.
+            var setInAppMessageEnabledRequest = new SetInAppMessageEnabledRequest(enabled: false); // SetInAppMessageEnabledRequest | 
+
+            try
+            {
+                // Pause or resume in-app message
+                InAppMessageStatusResponse result = apiInstance.PauseOrResumeInAppMessage(appId, inAppMessageId, setInAppMessageEnabledRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling DefaultApi.PauseOrResumeInAppMessage: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                // e.ErrorMessages flattens any error-envelope shape to an IReadOnlyList<string>;
+                // the raw body remains on e.ErrorContent.
+                Debug.Print("Error Messages: " + string.Join(", ", e.ErrorMessages));
+                Debug.Print("Response Body: " + e.ErrorContent);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **string**| Your OneSignal App ID in UUID v4 format. | 
+ **inAppMessageId** | **string**| UUID of the in-app message to pause or resume. | 
+ **setInAppMessageEnabledRequest** | [**SetInAppMessageEnabledRequest**](SetInAppMessageEnabledRequest.md)|  | 
+
+### Return type
+
+[**InAppMessageStatusResponse**](InAppMessageStatusResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-dotnet-api#configuration)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Not Found |  -  |
+| **429** | Rate Limit Exceeded |  -  |
+| **0** | Unexpected error |  -  |
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-dotnet-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-dotnet-api)
+
 <a name="rotateapikey"></a>
 # **RotateApiKey**
 > CreateApiKeyResponse RotateApiKey (string appId, string tokenId)
@@ -4145,6 +4412,96 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-dotnet-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-dotnet-api)
 
+<a name="updateinappmessage"></a>
+# **UpdateInAppMessage**
+> InAppMessageIdResponse UpdateInAppMessage (string appId, string inAppMessageId, UpdateInAppMessageRequest updateInAppMessageRequest)
+
+Update in-app message
+
+Replace a custom HTML in-app message's definition. An update replaces the whole in-app message and is not a patch: `html`, `start_time`, `end_time`, and `triggers` are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+
+### Example
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using OneSignalApi.Api;
+using OneSignalApi.Client;
+using OneSignalApi.Model;
+
+namespace Example
+{
+    public class UpdateInAppMessageExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.onesignal.com";
+            // Configure Bearer token for authorization: rest_api_key
+            config.AccessToken = "YOUR_REST_API_KEY";
+
+            var apiInstance = new DefaultApi(config);
+            var appId = "YOUR_APP_ID";  // string | Your OneSignal App ID in UUID v4 format.
+            var inAppMessageId = "YOUR_IN_APP_MESSAGE_ID";  // string | UUID of the in-app message to update.
+            var updateInAppMessageRequest = new UpdateInAppMessageRequest(isDraft: false, inAppMessage: new UpdateInAppMessageInput(name: "YOUR_IN_APP_MESSAGE_NAME", displayDuration: 1, html: "YOUR_HTML", startTime: "YOUR_START_TIME", endTime: "YOUR_END_TIME", triggers: new List<InAppMessageTriggerSet> { new InAppMessageTriggerSet(conditions: new List<InAppMessageTriggerCondition> { new InAppMessageTriggerCondition(kind: InAppMessageTriggerCondition.KindEnum.Custom, _operator: InAppMessageTriggerCondition.OperatorEnum.Greater) }) })); // UpdateInAppMessageRequest | 
+
+            try
+            {
+                // Update in-app message
+                InAppMessageIdResponse result = apiInstance.UpdateInAppMessage(appId, inAppMessageId, updateInAppMessageRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling DefaultApi.UpdateInAppMessage: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                // e.ErrorMessages flattens any error-envelope shape to an IReadOnlyList<string>;
+                // the raw body remains on e.ErrorContent.
+                Debug.Print("Error Messages: " + string.Join(", ", e.ErrorMessages));
+                Debug.Print("Response Body: " + e.ErrorContent);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **string**| Your OneSignal App ID in UUID v4 format. | 
+ **inAppMessageId** | **string**| UUID of the in-app message to update. | 
+ **updateInAppMessageRequest** | [**UpdateInAppMessageRequest**](UpdateInAppMessageRequest.md)|  | 
+
+### Return type
+
+[**InAppMessageIdResponse**](InAppMessageIdResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-dotnet-api#configuration)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Not Found |  -  |
+| **409** | Conflict |  -  |
+| **422** | Unprocessable Entity |  -  |
+| **429** | Rate Limit Exceeded |  -  |
+| **0** | Unexpected error |  -  |
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-dotnet-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-dotnet-api)
+
 <a name="updatejourney"></a>
 # **UpdateJourney**
 > Journey UpdateJourney (string appId, string journeyId, UpdateJourneyRequest updateJourneyRequest)
@@ -4229,7 +4586,7 @@ Name | Type | Description  | Notes
 | **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
 | **409** | Conflict |  -  |
-| **422** | Unprocessable Entity |  -  |
+| **422** | Unprocessable Entity. Error codes include journey-too-deeply-nested, which means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. |  -  |
 | **429** | Rate Limit Exceeded |  -  |
 | **0** | Unexpected error |  -  |
 
@@ -4321,7 +4678,7 @@ Name | Type | Description  | Notes
 | **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
 | **409** | Conflict |  -  |
-| **422** | Unprocessable Entity |  -  |
+| **422** | Unprocessable Entity. Error codes include journey-too-deeply-nested, which means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. |  -  |
 | **429** | Rate Limit Exceeded |  -  |
 | **0** | Unexpected error |  -  |
 
@@ -4929,6 +5286,275 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-dotnet-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-dotnet-api)
 
+<a name="viewinappmessage"></a>
+# **ViewInAppMessage**
+> InAppMessageDetailResponse ViewInAppMessage (string appId, string inAppMessageId)
+
+View in-app message
+
+Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+
+### Example
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using OneSignalApi.Api;
+using OneSignalApi.Client;
+using OneSignalApi.Model;
+
+namespace Example
+{
+    public class ViewInAppMessageExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.onesignal.com";
+            // Configure Bearer token for authorization: rest_api_key
+            config.AccessToken = "YOUR_REST_API_KEY";
+
+            var apiInstance = new DefaultApi(config);
+            var appId = "YOUR_APP_ID";  // string | Your OneSignal App ID in UUID v4 format.
+            var inAppMessageId = "YOUR_IN_APP_MESSAGE_ID";  // string | UUID of the in-app message to retrieve.
+
+            try
+            {
+                // View in-app message
+                InAppMessageDetailResponse result = apiInstance.ViewInAppMessage(appId, inAppMessageId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling DefaultApi.ViewInAppMessage: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                // e.ErrorMessages flattens any error-envelope shape to an IReadOnlyList<string>;
+                // the raw body remains on e.ErrorContent.
+                Debug.Print("Error Messages: " + string.Join(", ", e.ErrorMessages));
+                Debug.Print("Response Body: " + e.ErrorContent);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **string**| Your OneSignal App ID in UUID v4 format. | 
+ **inAppMessageId** | **string**| UUID of the in-app message to retrieve. | 
+
+### Return type
+
+[**InAppMessageDetailResponse**](InAppMessageDetailResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-dotnet-api#configuration)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **404** | Not Found |  -  |
+| **429** | Rate Limit Exceeded |  -  |
+| **0** | Unexpected error |  -  |
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-dotnet-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-dotnet-api)
+
+<a name="viewinappmessagestats"></a>
+# **ViewInAppMessageStats**
+> InAppMessageStatsResponse ViewInAppMessageStats (string appId, string inAppMessageId, List<string> groupBy = null, string clickType = null, List<string> pageNames = null, List<string> elementNames = null, bool? showDeletedPages = null, bool? showDeletedElements = null)
+
+View in-app message stats
+
+Retrieve all-time impression and click totals for an in-app message. Without `group_by` the response is one row for the whole in-app message. With `group_by` it is one row per page, per clickable element, or per combination of the two.
+
+### Example
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using OneSignalApi.Api;
+using OneSignalApi.Client;
+using OneSignalApi.Model;
+
+namespace Example
+{
+    public class ViewInAppMessageStatsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.onesignal.com";
+            // Configure Bearer token for authorization: rest_api_key
+            config.AccessToken = "YOUR_REST_API_KEY";
+
+            var apiInstance = new DefaultApi(config);
+            var appId = "YOUR_APP_ID";  // string | Your OneSignal App ID in UUID v4 format.
+            var inAppMessageId = "YOUR_IN_APP_MESSAGE_ID";  // string | UUID of the in-app message to retrieve stats for.
+            var groupBy = new List<string>(); // List<string> | Dimensions each row is grouped by: `page_name`, `element_name`, or both, comma-separated. Omit for a single row of totals for the whole in-app message. (optional) 
+            var clickType = "all";  // string | Which clicks the `clicks` field counts. `all` counts every click. `first` counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (optional)  (default to all)
+            var pageNames = new List<string>(); // List<string> | Only include these pages, comma-separated. Requires `page_name` in `group_by`. (optional) 
+            var elementNames = new List<string>(); // List<string> | Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the `data-onesignal-unique-label` values. Requires `element_name` in `group_by`. (optional) 
+            var showDeletedPages = false;  // bool? | Include pages that have been removed from the in-app message. No effect without `group_by`. (optional)  (default to false)
+            var showDeletedElements = false;  // bool? | Include clickable elements that have been removed from the in-app message. No effect without `group_by`. (optional)  (default to false)
+
+            try
+            {
+                // View in-app message stats
+                InAppMessageStatsResponse result = apiInstance.ViewInAppMessageStats(appId, inAppMessageId, groupBy, clickType, pageNames, elementNames, showDeletedPages, showDeletedElements);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling DefaultApi.ViewInAppMessageStats: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                // e.ErrorMessages flattens any error-envelope shape to an IReadOnlyList<string>;
+                // the raw body remains on e.ErrorContent.
+                Debug.Print("Error Messages: " + string.Join(", ", e.ErrorMessages));
+                Debug.Print("Response Body: " + e.ErrorContent);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **string**| Your OneSignal App ID in UUID v4 format. | 
+ **inAppMessageId** | **string**| UUID of the in-app message to retrieve stats for. | 
+ **groupBy** | [**List&lt;string&gt;**](string.md)| Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. | [optional] 
+ **clickType** | **string**| Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. | [optional] [default to all]
+ **pageNames** | [**List&lt;string&gt;**](string.md)| Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. | [optional] 
+ **elementNames** | [**List&lt;string&gt;**](string.md)| Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. | [optional] 
+ **showDeletedPages** | **bool?**| Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. | [optional] [default to false]
+ **showDeletedElements** | **bool?**| Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. | [optional] [default to false]
+
+### Return type
+
+[**InAppMessageStatsResponse**](InAppMessageStatsResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-dotnet-api#configuration)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **404** | Not Found |  -  |
+| **429** | Rate Limit Exceeded |  -  |
+| **0** | Unexpected error |  -  |
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-dotnet-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-dotnet-api)
+
+<a name="viewinappmessages"></a>
+# **ViewInAppMessages**
+> InAppMessageListResponse ViewInAppMessages (string appId, int? limit = null, int? offset = null)
+
+View in-app messages
+
+Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+
+### Example
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using OneSignalApi.Api;
+using OneSignalApi.Client;
+using OneSignalApi.Model;
+
+namespace Example
+{
+    public class ViewInAppMessagesExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.onesignal.com";
+            // Configure Bearer token for authorization: rest_api_key
+            config.AccessToken = "YOUR_REST_API_KEY";
+
+            var apiInstance = new DefaultApi(config);
+            var appId = "YOUR_APP_ID";  // string | Your OneSignal App ID in UUID v4 format.
+            var limit = 20;  // int? | In-app messages per page, up to `20`. A larger value returns `20`. A value below `1` also returns `20`. (optional)  (default to 20)
+            var offset = 0;  // int? | Number of in-app messages to skip. (optional)  (default to 0)
+
+            try
+            {
+                // View in-app messages
+                InAppMessageListResponse result = apiInstance.ViewInAppMessages(appId, limit, offset);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling DefaultApi.ViewInAppMessages: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                // e.ErrorMessages flattens any error-envelope shape to an IReadOnlyList<string>;
+                // the raw body remains on e.ErrorContent.
+                Debug.Print("Error Messages: " + string.Join(", ", e.ErrorMessages));
+                Debug.Print("Response Body: " + e.ErrorContent);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **string**| Your OneSignal App ID in UUID v4 format. | 
+ **limit** | **int?**| In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. | [optional] [default to 20]
+ **offset** | **int?**| Number of in-app messages to skip. | [optional] [default to 0]
+
+### Return type
+
+[**InAppMessageListResponse**](InAppMessageListResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-dotnet-api#configuration)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **403** | Forbidden |  -  |
+| **429** | Rate Limit Exceeded |  -  |
+| **0** | Unexpected error |  -  |
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-dotnet-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-dotnet-api)
+
 <a name="viewjourney"></a>
 # **ViewJourney**
 > Journey ViewJourney (string appId, string journeyId)
@@ -5008,6 +5634,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
 | **404** | Not Found |  -  |
+| **422** | Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. |  -  |
 | **429** | Rate Limit Exceeded |  -  |
 | **0** | Unexpected error |  -  |
 
