@@ -89,7 +89,7 @@ namespace OneSignalApi.Model
         /// <summary>
         /// Gets or Sets Value
         /// </summary>
-        [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = false)]
+        [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public int Value { get; set; }
 
         /// <summary>

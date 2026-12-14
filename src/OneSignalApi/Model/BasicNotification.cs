@@ -325,7 +325,7 @@ namespace OneSignalApi.Model
         /// <param name="emailSenderDomain">Channel: Email Sender domain to use for the email message. Overrides the default sender domain configured for the app. Only supported when the email service provider is OneSignal Email. .</param>
         /// <param name="kind">Channel: Email Set to \&quot;warmup\&quot; to send this as an Auto Warm Up campaign: a single campaign delivered gradually to your audience over several days, so you don&#39;t have to pace sends manually. OneSignal generates a sending schedule based on your past delivery volumes, scheduled Auto Warm Up emails, and the size of your current audience. When set, &#x60;email_warm_up&#x60; is required and describes the campaign&#39;s stages and (optionally) its scheduling strategy. &#x60;send_after&#x60; cannot be combined with &#x60;kind: \&quot;warmup\&quot;&#x60;. The campaign will be scheduled to begin at its first stage&#39;s &#x60;start&#x60; time. Only supported for Email notifications. .</param>
         /// <param name="emailWarmUp">emailWarmUp.</param>
-        /// <param name="smsFrom">Channel: SMS Phone Number used to send SMS. Should be a registered Twilio phone number in E.164 format. .</param>
+        /// <param name="smsFrom">Channel: SMS The ID of the sender used to send the SMS or MMS. The ID shows in parentheses next to the name of the sender in Settings &gt; SMS / RCS setup &gt; Senders. Depending on the sender, the ID is a UUID, a Messaging Service ID (e.g. &#x60;MGxxxxxxxxxxxxxxx&#x60;), or a phone number in E.164 format (e.g. &#x60;+12065550123&#x60;). Defaults to your default sender. If you use per-sender opt-out with a Messaging Service, use the Messaging Service ID, so that opt-outs from any of its numbers apply. .</param>
         /// <param name="smsMediaUrls">Channel: SMS URLs for the media files to be attached to the SMS content. Limit: 10 media urls with a total max. size of 5MBs. .</param>
         /// <param name="filters">filters.</param>
         /// <param name="customData">Channel: All JSON object that can be used as a source of message personalization data for fields that support tag variable substitution. Push, SMS: Can accept up to 2048 bytes of valid JSON. Email: Can accept up to 10000 bytes of valid JSON. Example: {\&quot;order_id\&quot;: 123, \&quot;currency\&quot;: \&quot;USD\&quot;, \&quot;amount\&quot;: 25} .</param>
@@ -1221,9 +1221,9 @@ namespace OneSignalApi.Model
         public EmailWarmUpRequest EmailWarmUp { get; set; }
 
         /// <summary>
-        /// Channel: SMS Phone Number used to send SMS. Should be a registered Twilio phone number in E.164 format. 
+        /// Channel: SMS The ID of the sender used to send the SMS or MMS. The ID shows in parentheses next to the name of the sender in Settings &gt; SMS / RCS setup &gt; Senders. Depending on the sender, the ID is a UUID, a Messaging Service ID (e.g. &#x60;MGxxxxxxxxxxxxxxx&#x60;), or a phone number in E.164 format (e.g. &#x60;+12065550123&#x60;). Defaults to your default sender. If you use per-sender opt-out with a Messaging Service, use the Messaging Service ID, so that opt-outs from any of its numbers apply. 
         /// </summary>
-        /// <value>Channel: SMS Phone Number used to send SMS. Should be a registered Twilio phone number in E.164 format. </value>
+        /// <value>Channel: SMS The ID of the sender used to send the SMS or MMS. The ID shows in parentheses next to the name of the sender in Settings &gt; SMS / RCS setup &gt; Senders. Depending on the sender, the ID is a UUID, a Messaging Service ID (e.g. &#x60;MGxxxxxxxxxxxxxxx&#x60;), or a phone number in E.164 format (e.g. &#x60;+12065550123&#x60;). Defaults to your default sender. If you use per-sender opt-out with a Messaging Service, use the Messaging Service ID, so that opt-outs from any of its numbers apply. </value>
         [DataMember(Name = "sms_from", EmitDefaultValue = true)]
         public string SmsFrom { get; set; }
 

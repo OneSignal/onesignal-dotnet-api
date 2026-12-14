@@ -53,21 +53,21 @@ namespace OneSignalApi.Model
         /// ISO 8601 timestamp for the start of this stage. Sending for this stage will not begin before this time.
         /// </summary>
         /// <value>ISO 8601 timestamp for the start of this stage. Sending for this stage will not begin before this time.</value>
-        [DataMember(Name = "start", IsRequired = true, EmitDefaultValue = false)]
+        [DataMember(Name = "start", IsRequired = true, EmitDefaultValue = true)]
         public DateTime Start { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp for the end of this stage. This stage&#39;s quota is expected to be sent by this time.
         /// </summary>
         /// <value>ISO 8601 timestamp for the end of this stage. This stage&#39;s quota is expected to be sent by this time.</value>
-        [DataMember(Name = "end", IsRequired = true, EmitDefaultValue = false)]
+        [DataMember(Name = "end", IsRequired = true, EmitDefaultValue = true)]
         public DateTime End { get; set; }
 
         /// <summary>
         /// Number of emails to send during this stage.
         /// </summary>
         /// <value>Number of emails to send during this stage.</value>
-        [DataMember(Name = "quota", IsRequired = true, EmitDefaultValue = false)]
+        [DataMember(Name = "quota", IsRequired = true, EmitDefaultValue = true)]
         public int Quota { get; set; }
 
         /// <summary>

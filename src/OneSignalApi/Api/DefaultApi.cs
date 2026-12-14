@@ -208,6 +208,31 @@ namespace OneSignalApi.Api
         /// <returns>ApiResponse of Object</returns>
         ApiResponse<Object> CreateCustomEventsWithHttpInfo(string appId, CustomEventsRequest customEventsRequest, int operationIndex = 0);
         /// <summary>
+        /// Create in-app message
+        /// </summary>
+        /// <remarks>
+        /// Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the &#x60;id&#x60; of the new in-app message. The in-app message is shown full screen with no margin.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="createInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>InAppMessageIdResponse</returns>
+        InAppMessageIdResponse CreateInAppMessage(string appId, CreateInAppMessageRequest createInAppMessageRequest, int operationIndex = 0);
+
+        /// <summary>
+        /// Create in-app message
+        /// </summary>
+        /// <remarks>
+        /// Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the &#x60;id&#x60; of the new in-app message. The in-app message is shown full screen with no margin.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="createInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of InAppMessageIdResponse</returns>
+        ApiResponse<InAppMessageIdResponse> CreateInAppMessageWithHttpInfo(string appId, CreateInAppMessageRequest createInAppMessageRequest, int operationIndex = 0);
+        /// <summary>
         /// Create journey
         /// </summary>
         /// <remarks>
@@ -411,6 +436,31 @@ namespace OneSignalApi.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object</returns>
         ApiResponse<Object> DeleteApiKeyWithHttpInfo(string appId, string tokenId, int operationIndex = 0);
+        /// <summary>
+        /// Delete in-app message
+        /// </summary>
+        /// <remarks>
+        /// Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to delete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>InAppMessageDeleteResponse</returns>
+        InAppMessageDeleteResponse DeleteInAppMessage(string appId, string inAppMessageId, int operationIndex = 0);
+
+        /// <summary>
+        /// Delete in-app message
+        /// </summary>
+        /// <remarks>
+        /// Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to delete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of InAppMessageDeleteResponse</returns>
+        ApiResponse<InAppMessageDeleteResponse> DeleteInAppMessageWithHttpInfo(string appId, string inAppMessageId, int operationIndex = 0);
         /// <summary>
         /// Delete journey
         /// </summary>
@@ -1083,6 +1133,33 @@ namespace OneSignalApi.Api
         /// <returns>ApiResponse of ListAuditLogsSuccessResponse</returns>
         ApiResponse<ListAuditLogsSuccessResponse> ListAuditLogsWithHttpInfo(string organizationId, string startTime = default(string), string endTime = default(string), string cursor = default(string), int? limit = default(int?), List<string> appIds = default(List<string>), List<string> actions = default(List<string>), List<string> actorIds = default(List<string>), List<string> actorEmails = default(List<string>), List<string> targetTypes = default(List<string>), List<string> targetIds = default(List<string>), List<string> ipAddresses = default(List<string>), int operationIndex = 0);
         /// <summary>
+        /// Pause or resume in-app message
+        /// </summary>
+        /// <remarks>
+        /// Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to pause or resume.</param>
+        /// <param name="setInAppMessageEnabledRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>InAppMessageStatusResponse</returns>
+        InAppMessageStatusResponse PauseOrResumeInAppMessage(string appId, string inAppMessageId, SetInAppMessageEnabledRequest setInAppMessageEnabledRequest, int operationIndex = 0);
+
+        /// <summary>
+        /// Pause or resume in-app message
+        /// </summary>
+        /// <remarks>
+        /// Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to pause or resume.</param>
+        /// <param name="setInAppMessageEnabledRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of InAppMessageStatusResponse</returns>
+        ApiResponse<InAppMessageStatusResponse> PauseOrResumeInAppMessageWithHttpInfo(string appId, string inAppMessageId, SetInAppMessageEnabledRequest setInAppMessageEnabledRequest, int operationIndex = 0);
+        /// <summary>
         /// Rotate API key
         /// </summary>
         /// <remarks>
@@ -1240,6 +1317,33 @@ namespace OneSignalApi.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of App</returns>
         ApiResponse<App> UpdateAppWithHttpInfo(string appId, App app, int operationIndex = 0);
+        /// <summary>
+        /// Update in-app message
+        /// </summary>
+        /// <remarks>
+        /// Replace a custom HTML in-app message&#39;s definition. An update replaces the whole in-app message and is not a patch: &#x60;html&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;, and &#x60;triggers&#x60; are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to update.</param>
+        /// <param name="updateInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>InAppMessageIdResponse</returns>
+        InAppMessageIdResponse UpdateInAppMessage(string appId, string inAppMessageId, UpdateInAppMessageRequest updateInAppMessageRequest, int operationIndex = 0);
+
+        /// <summary>
+        /// Update in-app message
+        /// </summary>
+        /// <remarks>
+        /// Replace a custom HTML in-app message&#39;s definition. An update replaces the whole in-app message and is not a patch: &#x60;html&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;, and &#x60;triggers&#x60; are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to update.</param>
+        /// <param name="updateInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of InAppMessageIdResponse</returns>
+        ApiResponse<InAppMessageIdResponse> UpdateInAppMessageWithHttpInfo(string appId, string inAppMessageId, UpdateInAppMessageRequest updateInAppMessageRequest, int operationIndex = 0);
         /// <summary>
         /// Update journey
         /// </summary>
@@ -1485,6 +1589,95 @@ namespace OneSignalApi.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ApiKeyTokensListResponse</returns>
         ApiResponse<ApiKeyTokensListResponse> ViewApiKeysWithHttpInfo(string appId, int operationIndex = 0);
+        /// <summary>
+        /// View in-app message
+        /// </summary>
+        /// <remarks>
+        /// Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>InAppMessageDetailResponse</returns>
+        InAppMessageDetailResponse ViewInAppMessage(string appId, string inAppMessageId, int operationIndex = 0);
+
+        /// <summary>
+        /// View in-app message
+        /// </summary>
+        /// <remarks>
+        /// Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of InAppMessageDetailResponse</returns>
+        ApiResponse<InAppMessageDetailResponse> ViewInAppMessageWithHttpInfo(string appId, string inAppMessageId, int operationIndex = 0);
+        /// <summary>
+        /// View in-app message stats
+        /// </summary>
+        /// <remarks>
+        /// Retrieve all-time impression and click totals for an in-app message. Without &#x60;group_by&#x60; the response is one row for the whole in-app message. With &#x60;group_by&#x60; it is one row per page, per clickable element, or per combination of the two.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve stats for.</param>
+        /// <param name="groupBy">Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. (optional)</param>
+        /// <param name="clickType">Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (optional, default to all)</param>
+        /// <param name="pageNames">Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="elementNames">Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="showDeletedPages">Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="showDeletedElements">Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>InAppMessageStatsResponse</returns>
+        InAppMessageStatsResponse ViewInAppMessageStats(string appId, string inAppMessageId, List<string> groupBy = default(List<string>), string clickType = default(string), List<string> pageNames = default(List<string>), List<string> elementNames = default(List<string>), bool? showDeletedPages = default(bool?), bool? showDeletedElements = default(bool?), int operationIndex = 0);
+
+        /// <summary>
+        /// View in-app message stats
+        /// </summary>
+        /// <remarks>
+        /// Retrieve all-time impression and click totals for an in-app message. Without &#x60;group_by&#x60; the response is one row for the whole in-app message. With &#x60;group_by&#x60; it is one row per page, per clickable element, or per combination of the two.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve stats for.</param>
+        /// <param name="groupBy">Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. (optional)</param>
+        /// <param name="clickType">Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (optional, default to all)</param>
+        /// <param name="pageNames">Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="elementNames">Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="showDeletedPages">Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="showDeletedElements">Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of InAppMessageStatsResponse</returns>
+        ApiResponse<InAppMessageStatsResponse> ViewInAppMessageStatsWithHttpInfo(string appId, string inAppMessageId, List<string> groupBy = default(List<string>), string clickType = default(string), List<string> pageNames = default(List<string>), List<string> elementNames = default(List<string>), bool? showDeletedPages = default(bool?), bool? showDeletedElements = default(bool?), int operationIndex = 0);
+        /// <summary>
+        /// View in-app messages
+        /// </summary>
+        /// <remarks>
+        /// Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="limit">In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. (optional, default to 20)</param>
+        /// <param name="offset">Number of in-app messages to skip. (optional, default to 0)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>InAppMessageListResponse</returns>
+        InAppMessageListResponse ViewInAppMessages(string appId, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+
+        /// <summary>
+        /// View in-app messages
+        /// </summary>
+        /// <remarks>
+        /// Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="limit">In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. (optional, default to 20)</param>
+        /// <param name="offset">Number of in-app messages to skip. (optional, default to 0)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of InAppMessageListResponse</returns>
+        ApiResponse<InAppMessageListResponse> ViewInAppMessagesWithHttpInfo(string appId, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
         /// <summary>
         /// View journey
         /// </summary>
@@ -1823,6 +2016,33 @@ namespace OneSignalApi.Api
         /// <returns>Task of ApiResponse (Object)</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> CreateCustomEventsWithHttpInfoAsync(string appId, CustomEventsRequest customEventsRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
+        /// Create in-app message
+        /// </summary>
+        /// <remarks>
+        /// Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the &#x60;id&#x60; of the new in-app message. The in-app message is shown full screen with no margin.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="createInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of InAppMessageIdResponse</returns>
+        System.Threading.Tasks.Task<InAppMessageIdResponse> CreateInAppMessageAsync(string appId, CreateInAppMessageRequest createInAppMessageRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Create in-app message
+        /// </summary>
+        /// <remarks>
+        /// Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the &#x60;id&#x60; of the new in-app message. The in-app message is shown full screen with no margin.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="createInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (InAppMessageIdResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<InAppMessageIdResponse>> CreateInAppMessageWithHttpInfoAsync(string appId, CreateInAppMessageRequest createInAppMessageRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
         /// Create journey
         /// </summary>
         /// <remarks>
@@ -2042,6 +2262,33 @@ namespace OneSignalApi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> DeleteApiKeyWithHttpInfoAsync(string appId, string tokenId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
+        /// Delete in-app message
+        /// </summary>
+        /// <remarks>
+        /// Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to delete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of InAppMessageDeleteResponse</returns>
+        System.Threading.Tasks.Task<InAppMessageDeleteResponse> DeleteInAppMessageAsync(string appId, string inAppMessageId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Delete in-app message
+        /// </summary>
+        /// <remarks>
+        /// Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to delete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (InAppMessageDeleteResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<InAppMessageDeleteResponse>> DeleteInAppMessageWithHttpInfoAsync(string appId, string inAppMessageId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
         /// Delete journey
         /// </summary>
@@ -2764,6 +3011,35 @@ namespace OneSignalApi.Api
         /// <returns>Task of ApiResponse (ListAuditLogsSuccessResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<ListAuditLogsSuccessResponse>> ListAuditLogsWithHttpInfoAsync(string organizationId, string startTime = default(string), string endTime = default(string), string cursor = default(string), int? limit = default(int?), List<string> appIds = default(List<string>), List<string> actions = default(List<string>), List<string> actorIds = default(List<string>), List<string> actorEmails = default(List<string>), List<string> targetTypes = default(List<string>), List<string> targetIds = default(List<string>), List<string> ipAddresses = default(List<string>), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
+        /// Pause or resume in-app message
+        /// </summary>
+        /// <remarks>
+        /// Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to pause or resume.</param>
+        /// <param name="setInAppMessageEnabledRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of InAppMessageStatusResponse</returns>
+        System.Threading.Tasks.Task<InAppMessageStatusResponse> PauseOrResumeInAppMessageAsync(string appId, string inAppMessageId, SetInAppMessageEnabledRequest setInAppMessageEnabledRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Pause or resume in-app message
+        /// </summary>
+        /// <remarks>
+        /// Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to pause or resume.</param>
+        /// <param name="setInAppMessageEnabledRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (InAppMessageStatusResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<InAppMessageStatusResponse>> PauseOrResumeInAppMessageWithHttpInfoAsync(string appId, string inAppMessageId, SetInAppMessageEnabledRequest setInAppMessageEnabledRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
         /// Rotate API key
         /// </summary>
         /// <remarks>
@@ -2933,6 +3209,35 @@ namespace OneSignalApi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (App)</returns>
         System.Threading.Tasks.Task<ApiResponse<App>> UpdateAppWithHttpInfoAsync(string appId, App app, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
+        /// Update in-app message
+        /// </summary>
+        /// <remarks>
+        /// Replace a custom HTML in-app message&#39;s definition. An update replaces the whole in-app message and is not a patch: &#x60;html&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;, and &#x60;triggers&#x60; are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to update.</param>
+        /// <param name="updateInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of InAppMessageIdResponse</returns>
+        System.Threading.Tasks.Task<InAppMessageIdResponse> UpdateInAppMessageAsync(string appId, string inAppMessageId, UpdateInAppMessageRequest updateInAppMessageRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Update in-app message
+        /// </summary>
+        /// <remarks>
+        /// Replace a custom HTML in-app message&#39;s definition. An update replaces the whole in-app message and is not a patch: &#x60;html&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;, and &#x60;triggers&#x60; are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to update.</param>
+        /// <param name="updateInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (InAppMessageIdResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<InAppMessageIdResponse>> UpdateInAppMessageWithHttpInfoAsync(string appId, string inAppMessageId, UpdateInAppMessageRequest updateInAppMessageRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
         /// Update journey
         /// </summary>
@@ -3196,6 +3501,101 @@ namespace OneSignalApi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ApiKeyTokensListResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<ApiKeyTokensListResponse>> ViewApiKeysWithHttpInfoAsync(string appId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
+        /// View in-app message
+        /// </summary>
+        /// <remarks>
+        /// Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of InAppMessageDetailResponse</returns>
+        System.Threading.Tasks.Task<InAppMessageDetailResponse> ViewInAppMessageAsync(string appId, string inAppMessageId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// View in-app message
+        /// </summary>
+        /// <remarks>
+        /// Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (InAppMessageDetailResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<InAppMessageDetailResponse>> ViewInAppMessageWithHttpInfoAsync(string appId, string inAppMessageId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
+        /// View in-app message stats
+        /// </summary>
+        /// <remarks>
+        /// Retrieve all-time impression and click totals for an in-app message. Without &#x60;group_by&#x60; the response is one row for the whole in-app message. With &#x60;group_by&#x60; it is one row per page, per clickable element, or per combination of the two.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve stats for.</param>
+        /// <param name="groupBy">Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. (optional)</param>
+        /// <param name="clickType">Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (optional, default to all)</param>
+        /// <param name="pageNames">Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="elementNames">Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="showDeletedPages">Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="showDeletedElements">Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of InAppMessageStatsResponse</returns>
+        System.Threading.Tasks.Task<InAppMessageStatsResponse> ViewInAppMessageStatsAsync(string appId, string inAppMessageId, List<string> groupBy = default(List<string>), string clickType = default(string), List<string> pageNames = default(List<string>), List<string> elementNames = default(List<string>), bool? showDeletedPages = default(bool?), bool? showDeletedElements = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// View in-app message stats
+        /// </summary>
+        /// <remarks>
+        /// Retrieve all-time impression and click totals for an in-app message. Without &#x60;group_by&#x60; the response is one row for the whole in-app message. With &#x60;group_by&#x60; it is one row per page, per clickable element, or per combination of the two.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve stats for.</param>
+        /// <param name="groupBy">Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. (optional)</param>
+        /// <param name="clickType">Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (optional, default to all)</param>
+        /// <param name="pageNames">Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="elementNames">Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="showDeletedPages">Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="showDeletedElements">Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (InAppMessageStatsResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<InAppMessageStatsResponse>> ViewInAppMessageStatsWithHttpInfoAsync(string appId, string inAppMessageId, List<string> groupBy = default(List<string>), string clickType = default(string), List<string> pageNames = default(List<string>), List<string> elementNames = default(List<string>), bool? showDeletedPages = default(bool?), bool? showDeletedElements = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
+        /// View in-app messages
+        /// </summary>
+        /// <remarks>
+        /// Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="limit">In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. (optional, default to 20)</param>
+        /// <param name="offset">Number of in-app messages to skip. (optional, default to 0)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of InAppMessageListResponse</returns>
+        System.Threading.Tasks.Task<InAppMessageListResponse> ViewInAppMessagesAsync(string appId, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// View in-app messages
+        /// </summary>
+        /// <remarks>
+        /// Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+        /// </remarks>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="limit">In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. (optional, default to 20)</param>
+        /// <param name="offset">Number of in-app messages to skip. (optional, default to 0)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (InAppMessageListResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<InAppMessageListResponse>> ViewInAppMessagesWithHttpInfoAsync(string appId, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
         /// View journey
         /// </summary>
@@ -4744,6 +5144,182 @@ namespace OneSignalApi.Api
         }
 
         /// <summary>
+        /// Create in-app message Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the &#x60;id&#x60; of the new in-app message. The in-app message is shown full screen with no margin.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="createInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>InAppMessageIdResponse</returns>
+        public InAppMessageIdResponse CreateInAppMessage(string appId, CreateInAppMessageRequest createInAppMessageRequest, int operationIndex = 0)
+        {
+            OneSignalApi.Client.ApiResponse<InAppMessageIdResponse> localVarResponse = CreateInAppMessageWithHttpInfo(appId, createInAppMessageRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create in-app message Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the &#x60;id&#x60; of the new in-app message. The in-app message is shown full screen with no margin.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="createInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of InAppMessageIdResponse</returns>
+        public OneSignalApi.Client.ApiResponse<InAppMessageIdResponse> CreateInAppMessageWithHttpInfo(string appId, CreateInAppMessageRequest createInAppMessageRequest, int operationIndex = 0)
+        {
+            // verify the required parameter 'appId' is set
+            if (appId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'appId' when calling DefaultApi->CreateInAppMessage");
+            }
+
+            // verify the required parameter 'createInAppMessageRequest' is set
+            if (createInAppMessageRequest == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'createInAppMessageRequest' when calling DefaultApi->CreateInAppMessage");
+            }
+
+            OneSignalApi.Client.RequestOptions localVarRequestOptions = new OneSignalApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = OneSignalApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = OneSignalApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("app_id", OneSignalApi.Client.ClientUtils.ParameterToString(appId)); // path parameter
+            localVarRequestOptions.Data = createInAppMessageRequest;
+
+            localVarRequestOptions.Operation = "DefaultApi.CreateInAppMessage";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (rest_api_key) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Key " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<InAppMessageIdResponse>("/apps/{app_id}/in_app_messages", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateInAppMessage", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create in-app message Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the &#x60;id&#x60; of the new in-app message. The in-app message is shown full screen with no margin.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="createInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of InAppMessageIdResponse</returns>
+        public async System.Threading.Tasks.Task<InAppMessageIdResponse> CreateInAppMessageAsync(string appId, CreateInAppMessageRequest createInAppMessageRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            OneSignalApi.Client.ApiResponse<InAppMessageIdResponse> localVarResponse = await CreateInAppMessageWithHttpInfoAsync(appId, createInAppMessageRequest, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create in-app message Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the &#x60;id&#x60; of the new in-app message. The in-app message is shown full screen with no margin.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="createInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (InAppMessageIdResponse)</returns>
+        public async System.Threading.Tasks.Task<OneSignalApi.Client.ApiResponse<InAppMessageIdResponse>> CreateInAppMessageWithHttpInfoAsync(string appId, CreateInAppMessageRequest createInAppMessageRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'appId' is set
+            if (appId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'appId' when calling DefaultApi->CreateInAppMessage");
+            }
+
+            // verify the required parameter 'createInAppMessageRequest' is set
+            if (createInAppMessageRequest == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'createInAppMessageRequest' when calling DefaultApi->CreateInAppMessage");
+            }
+
+
+            OneSignalApi.Client.RequestOptions localVarRequestOptions = new OneSignalApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = OneSignalApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = OneSignalApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("app_id", OneSignalApi.Client.ClientUtils.ParameterToString(appId)); // path parameter
+            localVarRequestOptions.Data = createInAppMessageRequest;
+
+            localVarRequestOptions.Operation = "DefaultApi.CreateInAppMessage";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (rest_api_key) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Key " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PostAsync<InAppMessageIdResponse>("/apps/{app_id}/in_app_messages", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateInAppMessage", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Create journey The Journeys API is in beta. Endpoints and response fields can still change. Create a new journey with an audience and a node graph. Journeys are always created in the draft state. The authenticated App API key must have permission to create journeys.
         /// </summary>
         /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -6162,6 +6738,180 @@ namespace OneSignalApi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("DeleteApiKey", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete in-app message Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to delete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>InAppMessageDeleteResponse</returns>
+        public InAppMessageDeleteResponse DeleteInAppMessage(string appId, string inAppMessageId, int operationIndex = 0)
+        {
+            OneSignalApi.Client.ApiResponse<InAppMessageDeleteResponse> localVarResponse = DeleteInAppMessageWithHttpInfo(appId, inAppMessageId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete in-app message Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to delete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of InAppMessageDeleteResponse</returns>
+        public OneSignalApi.Client.ApiResponse<InAppMessageDeleteResponse> DeleteInAppMessageWithHttpInfo(string appId, string inAppMessageId, int operationIndex = 0)
+        {
+            // verify the required parameter 'appId' is set
+            if (appId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'appId' when calling DefaultApi->DeleteInAppMessage");
+            }
+
+            // verify the required parameter 'inAppMessageId' is set
+            if (inAppMessageId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'inAppMessageId' when calling DefaultApi->DeleteInAppMessage");
+            }
+
+            OneSignalApi.Client.RequestOptions localVarRequestOptions = new OneSignalApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = OneSignalApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = OneSignalApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("app_id", OneSignalApi.Client.ClientUtils.ParameterToString(appId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("in_app_message_id", OneSignalApi.Client.ClientUtils.ParameterToString(inAppMessageId)); // path parameter
+
+            localVarRequestOptions.Operation = "DefaultApi.DeleteInAppMessage";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (rest_api_key) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Key " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Delete<InAppMessageDeleteResponse>("/apps/{app_id}/in_app_messages/{in_app_message_id}", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteInAppMessage", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete in-app message Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to delete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of InAppMessageDeleteResponse</returns>
+        public async System.Threading.Tasks.Task<InAppMessageDeleteResponse> DeleteInAppMessageAsync(string appId, string inAppMessageId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            OneSignalApi.Client.ApiResponse<InAppMessageDeleteResponse> localVarResponse = await DeleteInAppMessageWithHttpInfoAsync(appId, inAppMessageId, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete in-app message Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to delete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (InAppMessageDeleteResponse)</returns>
+        public async System.Threading.Tasks.Task<OneSignalApi.Client.ApiResponse<InAppMessageDeleteResponse>> DeleteInAppMessageWithHttpInfoAsync(string appId, string inAppMessageId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'appId' is set
+            if (appId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'appId' when calling DefaultApi->DeleteInAppMessage");
+            }
+
+            // verify the required parameter 'inAppMessageId' is set
+            if (inAppMessageId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'inAppMessageId' when calling DefaultApi->DeleteInAppMessage");
+            }
+
+
+            OneSignalApi.Client.RequestOptions localVarRequestOptions = new OneSignalApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = OneSignalApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = OneSignalApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("app_id", OneSignalApi.Client.ClientUtils.ParameterToString(appId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("in_app_message_id", OneSignalApi.Client.ClientUtils.ParameterToString(inAppMessageId)); // path parameter
+
+            localVarRequestOptions.Operation = "DefaultApi.DeleteInAppMessage";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (rest_api_key) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Key " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.DeleteAsync<InAppMessageDeleteResponse>("/apps/{app_id}/in_app_messages/{in_app_message_id}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteInAppMessage", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;
@@ -10718,6 +11468,200 @@ namespace OneSignalApi.Api
         }
 
         /// <summary>
+        /// Pause or resume in-app message Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to pause or resume.</param>
+        /// <param name="setInAppMessageEnabledRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>InAppMessageStatusResponse</returns>
+        public InAppMessageStatusResponse PauseOrResumeInAppMessage(string appId, string inAppMessageId, SetInAppMessageEnabledRequest setInAppMessageEnabledRequest, int operationIndex = 0)
+        {
+            OneSignalApi.Client.ApiResponse<InAppMessageStatusResponse> localVarResponse = PauseOrResumeInAppMessageWithHttpInfo(appId, inAppMessageId, setInAppMessageEnabledRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Pause or resume in-app message Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to pause or resume.</param>
+        /// <param name="setInAppMessageEnabledRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of InAppMessageStatusResponse</returns>
+        public OneSignalApi.Client.ApiResponse<InAppMessageStatusResponse> PauseOrResumeInAppMessageWithHttpInfo(string appId, string inAppMessageId, SetInAppMessageEnabledRequest setInAppMessageEnabledRequest, int operationIndex = 0)
+        {
+            // verify the required parameter 'appId' is set
+            if (appId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'appId' when calling DefaultApi->PauseOrResumeInAppMessage");
+            }
+
+            // verify the required parameter 'inAppMessageId' is set
+            if (inAppMessageId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'inAppMessageId' when calling DefaultApi->PauseOrResumeInAppMessage");
+            }
+
+            // verify the required parameter 'setInAppMessageEnabledRequest' is set
+            if (setInAppMessageEnabledRequest == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'setInAppMessageEnabledRequest' when calling DefaultApi->PauseOrResumeInAppMessage");
+            }
+
+            OneSignalApi.Client.RequestOptions localVarRequestOptions = new OneSignalApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = OneSignalApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = OneSignalApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("app_id", OneSignalApi.Client.ClientUtils.ParameterToString(appId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("in_app_message_id", OneSignalApi.Client.ClientUtils.ParameterToString(inAppMessageId)); // path parameter
+            localVarRequestOptions.Data = setInAppMessageEnabledRequest;
+
+            localVarRequestOptions.Operation = "DefaultApi.PauseOrResumeInAppMessage";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (rest_api_key) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Key " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<InAppMessageStatusResponse>("/apps/{app_id}/in_app_messages/{in_app_message_id}/set_enabled", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PauseOrResumeInAppMessage", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Pause or resume in-app message Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to pause or resume.</param>
+        /// <param name="setInAppMessageEnabledRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of InAppMessageStatusResponse</returns>
+        public async System.Threading.Tasks.Task<InAppMessageStatusResponse> PauseOrResumeInAppMessageAsync(string appId, string inAppMessageId, SetInAppMessageEnabledRequest setInAppMessageEnabledRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            OneSignalApi.Client.ApiResponse<InAppMessageStatusResponse> localVarResponse = await PauseOrResumeInAppMessageWithHttpInfoAsync(appId, inAppMessageId, setInAppMessageEnabledRequest, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Pause or resume in-app message Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to pause or resume.</param>
+        /// <param name="setInAppMessageEnabledRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (InAppMessageStatusResponse)</returns>
+        public async System.Threading.Tasks.Task<OneSignalApi.Client.ApiResponse<InAppMessageStatusResponse>> PauseOrResumeInAppMessageWithHttpInfoAsync(string appId, string inAppMessageId, SetInAppMessageEnabledRequest setInAppMessageEnabledRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'appId' is set
+            if (appId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'appId' when calling DefaultApi->PauseOrResumeInAppMessage");
+            }
+
+            // verify the required parameter 'inAppMessageId' is set
+            if (inAppMessageId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'inAppMessageId' when calling DefaultApi->PauseOrResumeInAppMessage");
+            }
+
+            // verify the required parameter 'setInAppMessageEnabledRequest' is set
+            if (setInAppMessageEnabledRequest == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'setInAppMessageEnabledRequest' when calling DefaultApi->PauseOrResumeInAppMessage");
+            }
+
+
+            OneSignalApi.Client.RequestOptions localVarRequestOptions = new OneSignalApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = OneSignalApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = OneSignalApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("app_id", OneSignalApi.Client.ClientUtils.ParameterToString(appId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("in_app_message_id", OneSignalApi.Client.ClientUtils.ParameterToString(inAppMessageId)); // path parameter
+            localVarRequestOptions.Data = setInAppMessageEnabledRequest;
+
+            localVarRequestOptions.Operation = "DefaultApi.PauseOrResumeInAppMessage";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (rest_api_key) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Key " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PutAsync<InAppMessageStatusResponse>("/apps/{app_id}/in_app_messages/{in_app_message_id}/set_enabled", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PauseOrResumeInAppMessage", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Rotate API key Rotate a Rich Authentication Token (App API Key) for a OneSignal app. Rotating a key revokes the current token and generates a new one under the same configuration—ideal when a token is lost or compromised but you don’t want to recreate and reconfigure it from scratch.
         /// </summary>
         /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -11832,6 +12776,200 @@ namespace OneSignalApi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("UpdateApp", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update in-app message Replace a custom HTML in-app message&#39;s definition. An update replaces the whole in-app message and is not a patch: &#x60;html&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;, and &#x60;triggers&#x60; are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to update.</param>
+        /// <param name="updateInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>InAppMessageIdResponse</returns>
+        public InAppMessageIdResponse UpdateInAppMessage(string appId, string inAppMessageId, UpdateInAppMessageRequest updateInAppMessageRequest, int operationIndex = 0)
+        {
+            OneSignalApi.Client.ApiResponse<InAppMessageIdResponse> localVarResponse = UpdateInAppMessageWithHttpInfo(appId, inAppMessageId, updateInAppMessageRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update in-app message Replace a custom HTML in-app message&#39;s definition. An update replaces the whole in-app message and is not a patch: &#x60;html&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;, and &#x60;triggers&#x60; are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to update.</param>
+        /// <param name="updateInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of InAppMessageIdResponse</returns>
+        public OneSignalApi.Client.ApiResponse<InAppMessageIdResponse> UpdateInAppMessageWithHttpInfo(string appId, string inAppMessageId, UpdateInAppMessageRequest updateInAppMessageRequest, int operationIndex = 0)
+        {
+            // verify the required parameter 'appId' is set
+            if (appId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'appId' when calling DefaultApi->UpdateInAppMessage");
+            }
+
+            // verify the required parameter 'inAppMessageId' is set
+            if (inAppMessageId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'inAppMessageId' when calling DefaultApi->UpdateInAppMessage");
+            }
+
+            // verify the required parameter 'updateInAppMessageRequest' is set
+            if (updateInAppMessageRequest == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'updateInAppMessageRequest' when calling DefaultApi->UpdateInAppMessage");
+            }
+
+            OneSignalApi.Client.RequestOptions localVarRequestOptions = new OneSignalApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = OneSignalApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = OneSignalApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("app_id", OneSignalApi.Client.ClientUtils.ParameterToString(appId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("in_app_message_id", OneSignalApi.Client.ClientUtils.ParameterToString(inAppMessageId)); // path parameter
+            localVarRequestOptions.Data = updateInAppMessageRequest;
+
+            localVarRequestOptions.Operation = "DefaultApi.UpdateInAppMessage";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (rest_api_key) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Key " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<InAppMessageIdResponse>("/apps/{app_id}/in_app_messages/{in_app_message_id}", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UpdateInAppMessage", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update in-app message Replace a custom HTML in-app message&#39;s definition. An update replaces the whole in-app message and is not a patch: &#x60;html&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;, and &#x60;triggers&#x60; are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to update.</param>
+        /// <param name="updateInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of InAppMessageIdResponse</returns>
+        public async System.Threading.Tasks.Task<InAppMessageIdResponse> UpdateInAppMessageAsync(string appId, string inAppMessageId, UpdateInAppMessageRequest updateInAppMessageRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            OneSignalApi.Client.ApiResponse<InAppMessageIdResponse> localVarResponse = await UpdateInAppMessageWithHttpInfoAsync(appId, inAppMessageId, updateInAppMessageRequest, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update in-app message Replace a custom HTML in-app message&#39;s definition. An update replaces the whole in-app message and is not a patch: &#x60;html&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;, and &#x60;triggers&#x60; are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to update.</param>
+        /// <param name="updateInAppMessageRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (InAppMessageIdResponse)</returns>
+        public async System.Threading.Tasks.Task<OneSignalApi.Client.ApiResponse<InAppMessageIdResponse>> UpdateInAppMessageWithHttpInfoAsync(string appId, string inAppMessageId, UpdateInAppMessageRequest updateInAppMessageRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'appId' is set
+            if (appId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'appId' when calling DefaultApi->UpdateInAppMessage");
+            }
+
+            // verify the required parameter 'inAppMessageId' is set
+            if (inAppMessageId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'inAppMessageId' when calling DefaultApi->UpdateInAppMessage");
+            }
+
+            // verify the required parameter 'updateInAppMessageRequest' is set
+            if (updateInAppMessageRequest == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'updateInAppMessageRequest' when calling DefaultApi->UpdateInAppMessage");
+            }
+
+
+            OneSignalApi.Client.RequestOptions localVarRequestOptions = new OneSignalApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = OneSignalApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = OneSignalApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("app_id", OneSignalApi.Client.ClientUtils.ParameterToString(appId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("in_app_message_id", OneSignalApi.Client.ClientUtils.ParameterToString(inAppMessageId)); // path parameter
+            localVarRequestOptions.Data = updateInAppMessageRequest;
+
+            localVarRequestOptions.Operation = "DefaultApi.UpdateInAppMessage";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (rest_api_key) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Key " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PutAsync<InAppMessageIdResponse>("/apps/{app_id}/in_app_messages/{in_app_message_id}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UpdateInAppMessage", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;
@@ -13580,6 +14718,606 @@ namespace OneSignalApi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ViewApiKeys", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// View in-app message Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>InAppMessageDetailResponse</returns>
+        public InAppMessageDetailResponse ViewInAppMessage(string appId, string inAppMessageId, int operationIndex = 0)
+        {
+            OneSignalApi.Client.ApiResponse<InAppMessageDetailResponse> localVarResponse = ViewInAppMessageWithHttpInfo(appId, inAppMessageId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// View in-app message Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of InAppMessageDetailResponse</returns>
+        public OneSignalApi.Client.ApiResponse<InAppMessageDetailResponse> ViewInAppMessageWithHttpInfo(string appId, string inAppMessageId, int operationIndex = 0)
+        {
+            // verify the required parameter 'appId' is set
+            if (appId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'appId' when calling DefaultApi->ViewInAppMessage");
+            }
+
+            // verify the required parameter 'inAppMessageId' is set
+            if (inAppMessageId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'inAppMessageId' when calling DefaultApi->ViewInAppMessage");
+            }
+
+            OneSignalApi.Client.RequestOptions localVarRequestOptions = new OneSignalApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = OneSignalApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = OneSignalApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("app_id", OneSignalApi.Client.ClientUtils.ParameterToString(appId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("in_app_message_id", OneSignalApi.Client.ClientUtils.ParameterToString(inAppMessageId)); // path parameter
+
+            localVarRequestOptions.Operation = "DefaultApi.ViewInAppMessage";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (rest_api_key) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Key " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<InAppMessageDetailResponse>("/apps/{app_id}/in_app_messages/{in_app_message_id}", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ViewInAppMessage", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// View in-app message Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of InAppMessageDetailResponse</returns>
+        public async System.Threading.Tasks.Task<InAppMessageDetailResponse> ViewInAppMessageAsync(string appId, string inAppMessageId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            OneSignalApi.Client.ApiResponse<InAppMessageDetailResponse> localVarResponse = await ViewInAppMessageWithHttpInfoAsync(appId, inAppMessageId, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// View in-app message Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (InAppMessageDetailResponse)</returns>
+        public async System.Threading.Tasks.Task<OneSignalApi.Client.ApiResponse<InAppMessageDetailResponse>> ViewInAppMessageWithHttpInfoAsync(string appId, string inAppMessageId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'appId' is set
+            if (appId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'appId' when calling DefaultApi->ViewInAppMessage");
+            }
+
+            // verify the required parameter 'inAppMessageId' is set
+            if (inAppMessageId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'inAppMessageId' when calling DefaultApi->ViewInAppMessage");
+            }
+
+
+            OneSignalApi.Client.RequestOptions localVarRequestOptions = new OneSignalApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = OneSignalApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = OneSignalApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("app_id", OneSignalApi.Client.ClientUtils.ParameterToString(appId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("in_app_message_id", OneSignalApi.Client.ClientUtils.ParameterToString(inAppMessageId)); // path parameter
+
+            localVarRequestOptions.Operation = "DefaultApi.ViewInAppMessage";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (rest_api_key) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Key " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.GetAsync<InAppMessageDetailResponse>("/apps/{app_id}/in_app_messages/{in_app_message_id}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ViewInAppMessage", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// View in-app message stats Retrieve all-time impression and click totals for an in-app message. Without &#x60;group_by&#x60; the response is one row for the whole in-app message. With &#x60;group_by&#x60; it is one row per page, per clickable element, or per combination of the two.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve stats for.</param>
+        /// <param name="groupBy">Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. (optional)</param>
+        /// <param name="clickType">Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (optional, default to all)</param>
+        /// <param name="pageNames">Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="elementNames">Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="showDeletedPages">Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="showDeletedElements">Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>InAppMessageStatsResponse</returns>
+        public InAppMessageStatsResponse ViewInAppMessageStats(string appId, string inAppMessageId, List<string> groupBy = default(List<string>), string clickType = default(string), List<string> pageNames = default(List<string>), List<string> elementNames = default(List<string>), bool? showDeletedPages = default(bool?), bool? showDeletedElements = default(bool?), int operationIndex = 0)
+        {
+            OneSignalApi.Client.ApiResponse<InAppMessageStatsResponse> localVarResponse = ViewInAppMessageStatsWithHttpInfo(appId, inAppMessageId, groupBy, clickType, pageNames, elementNames, showDeletedPages, showDeletedElements);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// View in-app message stats Retrieve all-time impression and click totals for an in-app message. Without &#x60;group_by&#x60; the response is one row for the whole in-app message. With &#x60;group_by&#x60; it is one row per page, per clickable element, or per combination of the two.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve stats for.</param>
+        /// <param name="groupBy">Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. (optional)</param>
+        /// <param name="clickType">Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (optional, default to all)</param>
+        /// <param name="pageNames">Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="elementNames">Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="showDeletedPages">Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="showDeletedElements">Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of InAppMessageStatsResponse</returns>
+        public OneSignalApi.Client.ApiResponse<InAppMessageStatsResponse> ViewInAppMessageStatsWithHttpInfo(string appId, string inAppMessageId, List<string> groupBy = default(List<string>), string clickType = default(string), List<string> pageNames = default(List<string>), List<string> elementNames = default(List<string>), bool? showDeletedPages = default(bool?), bool? showDeletedElements = default(bool?), int operationIndex = 0)
+        {
+            // verify the required parameter 'appId' is set
+            if (appId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'appId' when calling DefaultApi->ViewInAppMessageStats");
+            }
+
+            // verify the required parameter 'inAppMessageId' is set
+            if (inAppMessageId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'inAppMessageId' when calling DefaultApi->ViewInAppMessageStats");
+            }
+
+            OneSignalApi.Client.RequestOptions localVarRequestOptions = new OneSignalApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = OneSignalApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = OneSignalApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("app_id", OneSignalApi.Client.ClientUtils.ParameterToString(appId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("in_app_message_id", OneSignalApi.Client.ClientUtils.ParameterToString(inAppMessageId)); // path parameter
+            if (groupBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("csv", "group_by", groupBy));
+            }
+            if (clickType != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("", "click_type", clickType));
+            }
+            if (pageNames != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("csv", "page_names", pageNames));
+            }
+            if (elementNames != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("csv", "element_names", elementNames));
+            }
+            if (showDeletedPages != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("", "show_deleted_pages", showDeletedPages));
+            }
+            if (showDeletedElements != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("", "show_deleted_elements", showDeletedElements));
+            }
+
+            localVarRequestOptions.Operation = "DefaultApi.ViewInAppMessageStats";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (rest_api_key) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Key " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<InAppMessageStatsResponse>("/apps/{app_id}/in_app_messages/{in_app_message_id}/stats", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ViewInAppMessageStats", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// View in-app message stats Retrieve all-time impression and click totals for an in-app message. Without &#x60;group_by&#x60; the response is one row for the whole in-app message. With &#x60;group_by&#x60; it is one row per page, per clickable element, or per combination of the two.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve stats for.</param>
+        /// <param name="groupBy">Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. (optional)</param>
+        /// <param name="clickType">Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (optional, default to all)</param>
+        /// <param name="pageNames">Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="elementNames">Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="showDeletedPages">Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="showDeletedElements">Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of InAppMessageStatsResponse</returns>
+        public async System.Threading.Tasks.Task<InAppMessageStatsResponse> ViewInAppMessageStatsAsync(string appId, string inAppMessageId, List<string> groupBy = default(List<string>), string clickType = default(string), List<string> pageNames = default(List<string>), List<string> elementNames = default(List<string>), bool? showDeletedPages = default(bool?), bool? showDeletedElements = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            OneSignalApi.Client.ApiResponse<InAppMessageStatsResponse> localVarResponse = await ViewInAppMessageStatsWithHttpInfoAsync(appId, inAppMessageId, groupBy, clickType, pageNames, elementNames, showDeletedPages, showDeletedElements, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// View in-app message stats Retrieve all-time impression and click totals for an in-app message. Without &#x60;group_by&#x60; the response is one row for the whole in-app message. With &#x60;group_by&#x60; it is one row per page, per clickable element, or per combination of the two.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="inAppMessageId">UUID of the in-app message to retrieve stats for.</param>
+        /// <param name="groupBy">Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. (optional)</param>
+        /// <param name="clickType">Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (optional, default to all)</param>
+        /// <param name="pageNames">Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="elementNames">Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. (optional)</param>
+        /// <param name="showDeletedPages">Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="showDeletedElements">Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (InAppMessageStatsResponse)</returns>
+        public async System.Threading.Tasks.Task<OneSignalApi.Client.ApiResponse<InAppMessageStatsResponse>> ViewInAppMessageStatsWithHttpInfoAsync(string appId, string inAppMessageId, List<string> groupBy = default(List<string>), string clickType = default(string), List<string> pageNames = default(List<string>), List<string> elementNames = default(List<string>), bool? showDeletedPages = default(bool?), bool? showDeletedElements = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'appId' is set
+            if (appId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'appId' when calling DefaultApi->ViewInAppMessageStats");
+            }
+
+            // verify the required parameter 'inAppMessageId' is set
+            if (inAppMessageId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'inAppMessageId' when calling DefaultApi->ViewInAppMessageStats");
+            }
+
+
+            OneSignalApi.Client.RequestOptions localVarRequestOptions = new OneSignalApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = OneSignalApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = OneSignalApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("app_id", OneSignalApi.Client.ClientUtils.ParameterToString(appId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("in_app_message_id", OneSignalApi.Client.ClientUtils.ParameterToString(inAppMessageId)); // path parameter
+            if (groupBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("csv", "group_by", groupBy));
+            }
+            if (clickType != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("", "click_type", clickType));
+            }
+            if (pageNames != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("csv", "page_names", pageNames));
+            }
+            if (elementNames != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("csv", "element_names", elementNames));
+            }
+            if (showDeletedPages != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("", "show_deleted_pages", showDeletedPages));
+            }
+            if (showDeletedElements != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("", "show_deleted_elements", showDeletedElements));
+            }
+
+            localVarRequestOptions.Operation = "DefaultApi.ViewInAppMessageStats";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (rest_api_key) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Key " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.GetAsync<InAppMessageStatsResponse>("/apps/{app_id}/in_app_messages/{in_app_message_id}/stats", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ViewInAppMessageStats", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// View in-app messages Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="limit">In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. (optional, default to 20)</param>
+        /// <param name="offset">Number of in-app messages to skip. (optional, default to 0)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>InAppMessageListResponse</returns>
+        public InAppMessageListResponse ViewInAppMessages(string appId, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        {
+            OneSignalApi.Client.ApiResponse<InAppMessageListResponse> localVarResponse = ViewInAppMessagesWithHttpInfo(appId, limit, offset);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// View in-app messages Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="limit">In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. (optional, default to 20)</param>
+        /// <param name="offset">Number of in-app messages to skip. (optional, default to 0)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of InAppMessageListResponse</returns>
+        public OneSignalApi.Client.ApiResponse<InAppMessageListResponse> ViewInAppMessagesWithHttpInfo(string appId, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        {
+            // verify the required parameter 'appId' is set
+            if (appId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'appId' when calling DefaultApi->ViewInAppMessages");
+            }
+
+            OneSignalApi.Client.RequestOptions localVarRequestOptions = new OneSignalApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = OneSignalApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = OneSignalApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("app_id", OneSignalApi.Client.ClientUtils.ParameterToString(appId)); // path parameter
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (offset != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
+
+            localVarRequestOptions.Operation = "DefaultApi.ViewInAppMessages";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (rest_api_key) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Key " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<InAppMessageListResponse>("/apps/{app_id}/in_app_messages", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ViewInAppMessages", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// View in-app messages Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="limit">In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. (optional, default to 20)</param>
+        /// <param name="offset">Number of in-app messages to skip. (optional, default to 0)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of InAppMessageListResponse</returns>
+        public async System.Threading.Tasks.Task<InAppMessageListResponse> ViewInAppMessagesAsync(string appId, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            OneSignalApi.Client.ApiResponse<InAppMessageListResponse> localVarResponse = await ViewInAppMessagesWithHttpInfoAsync(appId, limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// View in-app messages Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+        /// </summary>
+        /// <exception cref="OneSignalApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="appId">Your OneSignal App ID in UUID v4 format.</param>
+        /// <param name="limit">In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. (optional, default to 20)</param>
+        /// <param name="offset">Number of in-app messages to skip. (optional, default to 0)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (InAppMessageListResponse)</returns>
+        public async System.Threading.Tasks.Task<OneSignalApi.Client.ApiResponse<InAppMessageListResponse>> ViewInAppMessagesWithHttpInfoAsync(string appId, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'appId' is set
+            if (appId == null)
+            {
+                throw new OneSignalApi.Client.ApiException(400, "Missing required parameter 'appId' when calling DefaultApi->ViewInAppMessages");
+            }
+
+
+            OneSignalApi.Client.RequestOptions localVarRequestOptions = new OneSignalApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = OneSignalApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = OneSignalApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("app_id", OneSignalApi.Client.ClientUtils.ParameterToString(appId)); // path parameter
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (offset != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(OneSignalApi.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
+
+            localVarRequestOptions.Operation = "DefaultApi.ViewInAppMessages";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (rest_api_key) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Key " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.GetAsync<InAppMessageListResponse>("/apps/{app_id}/in_app_messages", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ViewInAppMessages", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;
