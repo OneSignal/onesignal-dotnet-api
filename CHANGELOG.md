@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.23.0](https://github.com/OneSignal/onesignal-dotnet-api/compare/v5.22.0...v5.23.0) (2026-12-14)
+
+### Features
+
+* add v5.23.0 package updates ([4f90657](https://github.com/OneSignal/onesignal-dotnet-api/commit/4f90657f158cf091197cc5b494cd3ae9452e0ca6))
+* add v5.23.0 package updates ([#170](https://github.com/OneSignal/onesignal-dotnet-api/issues/170)) ([c07d63c](https://github.com/OneSignal/onesignal-dotnet-api/commit/c07d63c3a6972ec328f58efb58e5a13cf1c3fbd3)), closes [OneSignal/api-client-libraries#500](https://github.com/OneSignal/api-client-libraries/issues/500) [OneSignal/api-client-libraries#499](https://github.com/OneSignal/api-client-libraries/issues/499)
+
 ## [5.22.0](https://github.com/OneSignal/onesignal-dotnet-api/compare/v5.21.0...v5.22.0) (2026-12-07)
 
 ### Features
