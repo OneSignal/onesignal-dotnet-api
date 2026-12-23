@@ -42,7 +42,8 @@ namespace OneSignalApi.Model
         /// <param name="id">id (required).</param>
         /// <param name="text">text.</param>
         /// <param name="icon">icon.</param>
-        public Button(string id = default(string), string text = default(string), string icon = default(string))
+        /// <param name="iconType">iOS 15+ only. Whether icon names a template image bundled in your app (custom) or an SF Symbol (system). Use custom or system. Defaults to custom when icon is set..</param>
+        public Button(string id = default(string), string text = default(string), string icon = default(string), string iconType = default(string))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -52,6 +53,7 @@ namespace OneSignalApi.Model
             this.Id = id;
             this.Text = text;
             this.Icon = icon;
+            this.IconType = iconType;
         }
 
         /// <summary>
@@ -73,6 +75,13 @@ namespace OneSignalApi.Model
         public string Icon { get; set; }
 
         /// <summary>
+        /// iOS 15+ only. Whether icon names a template image bundled in your app (custom) or an SF Symbol (system). Use custom or system. Defaults to custom when icon is set.
+        /// </summary>
+        /// <value>iOS 15+ only. Whether icon names a template image bundled in your app (custom) or an SF Symbol (system). Use custom or system. Defaults to custom when icon is set.</value>
+        [DataMember(Name = "icon_type", EmitDefaultValue = false)]
+        public string IconType { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -83,6 +92,7 @@ namespace OneSignalApi.Model
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Text: ").Append(Text).Append("\n");
             sb.Append("  Icon: ").Append(Icon).Append("\n");
+            sb.Append("  IconType: ").Append(IconType).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -132,6 +142,11 @@ namespace OneSignalApi.Model
                     this.Icon == input.Icon ||
                     (this.Icon != null &&
                     this.Icon.Equals(input.Icon))
+                ) && 
+                (
+                    this.IconType == input.IconType ||
+                    (this.IconType != null &&
+                    this.IconType.Equals(input.IconType))
                 );
         }
 
@@ -155,6 +170,10 @@ namespace OneSignalApi.Model
                 if (this.Icon != null)
                 {
                     hashCode = (hashCode * 59) + this.Icon.GetHashCode();
+                }
+                if (this.IconType != null)
+                {
+                    hashCode = (hashCode * 59) + this.IconType.GetHashCode();
                 }
                 return hashCode;
             }

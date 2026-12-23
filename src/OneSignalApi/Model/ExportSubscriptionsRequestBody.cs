@@ -38,14 +38,16 @@ namespace OneSignalApi.Model
         /// <param name="lastActiveSince">Export all devices with a last_active timestamp greater than this time.  Unixtime in seconds..</param>
         /// <param name="segmentName">The name of a segment to filter the export. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_id..</param>
         /// <param name="segmentId">The ID of a segment to filter the export, as a UUID. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_name. Omit both fields to export all subscriptions in the app..</param>
-        /// <param name="includeUnsubscribed">Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided..</param>
-        public ExportSubscriptionsRequestBody(List<string> extraFields = default(List<string>), string lastActiveSince = default(string), string segmentName = default(string), string segmentId = default(string), bool? includeUnsubscribed = default(bool?))
+        /// <param name="includeUnsubscribed">Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided. Cannot be sent with a subscription_status filter in subscription_filters..</param>
+        /// <param name="subscriptionFilters">Filters that choose which Subscriptions of the segment&#39;s users are exported. A Subscription is exported only when it matches every filter. Requires segment_id or segment_name, and user-based segmentation enabled for the app..</param>
+        public ExportSubscriptionsRequestBody(List<string> extraFields = default(List<string>), string lastActiveSince = default(string), string segmentName = default(string), string segmentId = default(string), bool? includeUnsubscribed = default(bool?), List<ExportSubscriptionsFilter> subscriptionFilters = default(List<ExportSubscriptionsFilter>))
         {
             this.ExtraFields = extraFields;
             this.LastActiveSince = lastActiveSince;
             this.SegmentName = segmentName;
             this.SegmentId = segmentId;
             this.IncludeUnsubscribed = includeUnsubscribed;
+            this.SubscriptionFilters = subscriptionFilters;
         }
 
         /// <summary>
@@ -77,11 +79,18 @@ namespace OneSignalApi.Model
         public string SegmentId { get; set; }
 
         /// <summary>
-        /// Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided.
+        /// Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided. Cannot be sent with a subscription_status filter in subscription_filters.
         /// </summary>
-        /// <value>Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided.</value>
+        /// <value>Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided. Cannot be sent with a subscription_status filter in subscription_filters.</value>
         [DataMember(Name = "include_unsubscribed", EmitDefaultValue = true)]
         public bool? IncludeUnsubscribed { get; set; }
+
+        /// <summary>
+        /// Filters that choose which Subscriptions of the segment&#39;s users are exported. A Subscription is exported only when it matches every filter. Requires segment_id or segment_name, and user-based segmentation enabled for the app.
+        /// </summary>
+        /// <value>Filters that choose which Subscriptions of the segment&#39;s users are exported. A Subscription is exported only when it matches every filter. Requires segment_id or segment_name, and user-based segmentation enabled for the app.</value>
+        [DataMember(Name = "subscription_filters", EmitDefaultValue = false)]
+        public List<ExportSubscriptionsFilter> SubscriptionFilters { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -96,6 +105,7 @@ namespace OneSignalApi.Model
             sb.Append("  SegmentName: ").Append(SegmentName).Append("\n");
             sb.Append("  SegmentId: ").Append(SegmentId).Append("\n");
             sb.Append("  IncludeUnsubscribed: ").Append(IncludeUnsubscribed).Append("\n");
+            sb.Append("  SubscriptionFilters: ").Append(SubscriptionFilters).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -156,6 +166,12 @@ namespace OneSignalApi.Model
                     this.IncludeUnsubscribed == input.IncludeUnsubscribed ||
                     (this.IncludeUnsubscribed != null &&
                     this.IncludeUnsubscribed.Equals(input.IncludeUnsubscribed))
+                ) && 
+                (
+                    this.SubscriptionFilters == input.SubscriptionFilters ||
+                    this.SubscriptionFilters != null &&
+                    input.SubscriptionFilters != null &&
+                    this.SubscriptionFilters.SequenceEqual(input.SubscriptionFilters)
                 );
         }
 
@@ -187,6 +203,10 @@ namespace OneSignalApi.Model
                 if (this.IncludeUnsubscribed != null)
                 {
                     hashCode = (hashCode * 59) + this.IncludeUnsubscribed.GetHashCode();
+                }
+                if (this.SubscriptionFilters != null)
+                {
+                    hashCode = (hashCode * 59) + this.SubscriptionFilters.GetHashCode();
                 }
                 return hashCode;
             }

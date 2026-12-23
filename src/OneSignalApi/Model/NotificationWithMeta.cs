@@ -315,7 +315,7 @@ namespace OneSignalApi.Model
         /// <param name="iosInterruptionLevel">Channel: Push Notifications Platform: iOS 15+ Focus Modes and Interruption Levels indicate the priority and delivery timing of a notification, to \&quot;interrupt\&quot; the user. Can choose from options: [&#39;active&#39;, &#39;passive&#39;, &#39;time_sensitive&#39;, &#39;critical&#39;]. Default is active. .</param>
         /// <param name="emailSubject">Channel: Email Required. The subject of the email. .</param>
         /// <param name="emailBody">Channel: Email Required unless template_id is set. HTML suported The body of the email you wish to send. Typically, customers include their own HTML templates here. Must include [unsubscribe_url] in an &lt;a&gt; tag somewhere in the email. Note: any malformed HTML content will be sent to users. Please double-check your HTML is valid. .</param>
-        /// <param name="emailFromName">Channel: Email The name the email is from. If not specified, will default to \&quot;from name\&quot; set in the OneSignal Dashboard Email Settings. .</param>
+        /// <param name="emailFromName">Channel: Email The name the email is sent from. Defaults to the Sender Name in the OneSignal Dashboard Email Settings. Supports Message Personalization (Liquid). .</param>
         /// <param name="emailFromAddress">Channel: Email The email address the email is from. If not specified, will default to \&quot;from email\&quot; set in the OneSignal Dashboard Email Settings. .</param>
         /// <param name="emailReplyToAddress">Channel: Email The email address where replies should be sent. If not specified, replies will go to the from address. .</param>
         /// <param name="emailPreheader">Channel: Email The preheader text of the email. Preheader is the preview text displayed immediately after an email subject that provides additional context about the email content. If not specified, will default to null. .</param>
@@ -1185,9 +1185,9 @@ namespace OneSignalApi.Model
         public string EmailBody { get; set; }
 
         /// <summary>
-        /// Channel: Email The name the email is from. If not specified, will default to \&quot;from name\&quot; set in the OneSignal Dashboard Email Settings. 
+        /// Channel: Email The name the email is sent from. Defaults to the Sender Name in the OneSignal Dashboard Email Settings. Supports Message Personalization (Liquid). 
         /// </summary>
-        /// <value>Channel: Email The name the email is from. If not specified, will default to \&quot;from name\&quot; set in the OneSignal Dashboard Email Settings. </value>
+        /// <value>Channel: Email The name the email is sent from. Defaults to the Sender Name in the OneSignal Dashboard Email Settings. Supports Message Personalization (Liquid). </value>
         [DataMember(Name = "email_from_name", EmitDefaultValue = true)]
         public string EmailFromName { get; set; }
 
